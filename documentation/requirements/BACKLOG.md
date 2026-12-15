@@ -1,6 +1,6 @@
 # Requirements backlog
 
-Canonical JSON records; ready means sufficiently specified, not implemented or human-accepted. Drafts have open questions. Dependencies may still need implementation or verification. No sprint assigned.
+Canonical JSON records; ready means sufficiently specified, not implemented or human-accepted. Drafts have open questions. Dependencies may still need implementation or verification. See the [MVP sprint](SPRINT.md) for selection, order and blockers.
 
 | ID | Title | Description | Priority | Status |
 |---|---|---|---|---|
