@@ -1,0 +1,5 @@
+schema_version: 1
+registrations:
+  "app/static/http.js#requestJSON":
+    business:
+      - tests-js/business/corpus_workflow.test.mjs

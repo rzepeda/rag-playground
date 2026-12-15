@@ -43,7 +43,7 @@ jobs:
       - name: Python unit interaction business tests
         run: python -m pytest -q tests/unit tests/interaction tests/business
       - name: JavaScript unit and interaction tests
-        run: npx --no-install vitest run tests-js/unit tests-js/interaction
+        run: npx --no-install vitest run tests-js/unit tests-js/interaction tests-js/business
       - name: Real isolated PostgreSQL regression
         env:
           DATABASE_URL: postgresql://playground:ci-only@127.0.0.1:5432/playground_ci

@@ -10,3 +10,7 @@ registrations:
       - tests/business/test_corpus_registration.py
     regression:
       - tests/regression/test_corpus_roundtrip.py
+
+  app/worker.py:
+    regression:
+      - tests/regression/test_worker_recovery.py
