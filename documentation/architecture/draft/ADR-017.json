@@ -2,11 +2,12 @@
   "id": "ADR-017",
   "title": "CI/CD verification and release gate",
   "description": "Require passing isolated automated tests for the exact production candidate. Recommend operator-initiated live verification on the homeserver. Missing, incomplete or failed live reports never block deployment.",
-  "rationale": "The private AI and storage services should not be exposed to hosted CI; live verification follows Genaiflow.",
+  "rationale": "The homeserver hosts the GitHub Actions runner. Branch pushes trigger isolated checks while operators run live verification separately.",
   "status": "draft",
   "constraints": [
+    "Run automated verification on every push to dev and main only, including merges. Do not trigger separate pull request runs.",
     "Keep private services outside ordinary CI.",
-    "CI triggers and access to advisory reports remain open."
+    "Access to advisory reports remains open."
   ],
   "references": [
     "https://github.com/rzepeda/matma-js",
