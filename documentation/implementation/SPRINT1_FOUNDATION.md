@@ -48,8 +48,11 @@ This is **not** the completed sprint and does not establish acceptance evidence.
   jobs** until RAG Factory integration is implemented.
 - `execution_job` is a persistence foundation only. No execution API,
   retrieval, comparison, timing or real engine capability claims yet.
-- CI verifies Python and native JS smoke checks before publication; MATMA
-  mirrors and pinned MATMA revisions remain to be integrated and verified.
+- CI installs pinned MATMA Python and JavaScript revisions, generates indexes,
+  validates and queries their impact metadata, and runs authored mirrored tests,
+  a business test and an isolated PostgreSQL regression before publishing.
+  Coverage is initial, not exhaustive: worker/supervisor mirrors and browser
+  workflow tests remain outstanding. CI results must be checked separately.
 - No live tests have been executed on the homeserver. All acceptance criteria
   remain pending operator evidence.
 - Source files are immutable, UUID-addressed and stored on mounted volumes;
