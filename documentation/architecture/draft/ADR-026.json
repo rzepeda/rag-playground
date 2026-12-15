@@ -1,11 +1,13 @@
 {
   "id": "ADR-026",
   "title": "Application metadata storage technology",
-  "description": "Proposed: dedicated PostgreSQL metadata database and mounted filesystem for corpora, artifact bundles and large results.",
+  "description": "Store Playground-owned metadata and the persistent job queue in a dedicated Playground database on the existing PostgreSQL infrastructure.",
   "rationale": "Reuse existing PostgreSQL infrastructure and persist state outside the container.",
   "status": "draft",
   "constraints": [
-    "Confirm database choice, resource mappings, migrations, retention and backup strategy; isolate dev/prod."
+    "Use deployment-provided database connections and credentials. Keep RAG Factory index access under engine ownership.",
+    "Isolate development and production as defined in ADR-018. Preserve dedicated regression schemas, credentials and storage namespaces under ADR-022.",
+    "Open decisions include environment mappings, storage for corpora and large artifacts, migrations, retention and backups."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",
