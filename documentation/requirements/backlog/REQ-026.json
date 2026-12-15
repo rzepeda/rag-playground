@@ -1,26 +1,36 @@
 {
   "metadata": {
     "id": "REQ-026",
-    "title": "Prepare strategy-specific inputs",
-    "description": "Make supported corpus inputs suitable for named indexing strategies without duplicating engine algorithms.",
-    "version": 1,
+    "title": "Index text with specialized RAG Factory strategies",
+    "description": "Verify that specialized RAG Factory indexers accept documents and derive their own inputs.",
+    "version": 2,
     "status": "draft",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:44:02-03:00",
     "implemented_at": null
   },
-  "objective": "Make supported corpus inputs suitable for named indexing strategies without duplicating engine algorithms.",
+  "objective": "Verify that specialized RAG Factory indexers accept documents and derive their own inputs.",
   "requirements": [
     {
       "id": "REQ-026.01",
       "type": "event-driven",
-      "statement": "WHEN a selected mode requires a prepared payload, the system SHALL submit a validated payload produced by a supported RAG Factory preparation interface or an explicitly prepared fixture."
+      "statement": "WHEN contextual indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to chunk each document using its source context."
     },
     {
       "id": "REQ-026.02",
-      "type": "unwanted",
-      "statement": "IF required preparation capability or fixture is absent, THEN the system SHALL report the mode as not ready."
+      "type": "event-driven",
+      "statement": "WHEN late_chunking indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to derive tokens and spans and perform late chunking."
+    },
+    {
+      "id": "REQ-026.03",
+      "type": "event-driven",
+      "statement": "WHEN knowledge_graph indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to build the knowledge graph from text, extracting entities and relationships."
+    },
+    {
+      "id": "REQ-026.04",
+      "type": "event-driven",
+      "statement": "WHEN hierarchical indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to construct the document hierarchy."
     }
   ],
   "acceptance_criteria": [
@@ -29,13 +39,14 @@
       "requirement_ids": [
         "REQ-026.01"
       ],
-      "scenario": "submit a validated payload produced by a supported RAG Factory preparation interface or an explicitly prepared fixture",
+      "scenario": "Run contextual from text alone",
       "given": [
-        "a strategy requires hierarchy or graph edges"
+        "a source document and an engine supporting this mode from text"
       ],
-      "when": "the user requests indexing",
+      "when": "the user runs contextual indexing",
       "then": [
-        "only a valid supported payload is submitted"
+        "the request contains no caller-prepared chunks",
+        "the engine returns a completed index artifact"
       ]
     },
     {
@@ -43,23 +54,56 @@
       "requirement_ids": [
         "REQ-026.02"
       ],
-      "scenario": "report the mode as not ready",
+      "scenario": "Run late_chunking from text alone",
       "given": [
-        "raw source text is available but required explicit edges are not"
+        "a source document and an engine supporting this mode from text"
       ],
-      "when": "knowledge graph indexing is selected",
+      "when": "the user runs late_chunking indexing",
       "then": [
-        "the missing preparation is reported rather than inventing edges"
+        "the request contains no caller-prepared tokens or spans",
+        "the engine returns a completed index artifact"
+      ]
+    },
+    {
+      "id": "AC-026.03",
+      "requirement_ids": [
+        "REQ-026.03"
+      ],
+      "scenario": "Run knowledge_graph from text alone",
+      "given": [
+        "a text fixture stating that Ada founded Northwind and a graph indexer supporting text"
+      ],
+      "when": "the user runs knowledge_graph indexing",
+      "then": [
+        "the request contains no caller-prepared nodes or edges",
+        "the engine returns a completed index artifact",
+        "a supported engine query shows the founding relationship between Ada and Northwind from the fixture"
+      ]
+    },
+    {
+      "id": "AC-026.04",
+      "requirement_ids": [
+        "REQ-026.04"
+      ],
+      "scenario": "Run hierarchical from text alone",
+      "given": [
+        "a source document and an engine supporting this mode from text"
+      ],
+      "when": "the user runs hierarchical indexing",
+      "then": [
+        "the request contains no caller-prepared parent or child mappings",
+        "the engine returns a completed index artifact"
       ]
     }
   ],
   "dependencies": [
     "ADR-002",
     "ADR-020",
-    "REQ-004"
+    "REQ-004",
+    "REQ-006"
   ],
   "open_questions": [
-    "Resolve input preparation ownership and public interface for contextual, hierarchical, knowledge graph and late chunking inputs."
+    "Which RAG Factory revisions expose and verify document-based indexing for each specialized mode?"
   ],
   "implementation": {},
   "verification": {
@@ -71,6 +115,16 @@
       },
       {
         "acceptance_criteria_id": "AC-026.02",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-026.03",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-026.04",
         "status": "pending",
         "evidence": []
       }

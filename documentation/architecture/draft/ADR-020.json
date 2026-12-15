@@ -1,11 +1,12 @@
 {
   "id": "ADR-020",
   "title": "Strategy input preparation boundary",
-  "description": "Proposed: Playground ingests files and prepares identity/provenance; algorithmic chunking, graph extraction, hierarchy and token preparation belong to RAG Factory or explicitly prepared fixtures.",
+  "description": "Playground submits document text, identity and provenance. RAG Factory owns every indexing strategy and derives all strategy-specific inputs internally.",
   "rationale": "Current strategy payloads differ; reproducing preprocessing in Playground would create another engine.",
   "status": "draft",
   "constraints": [
-    "Resolve raw corpus to required payload contracts; knowledge_graph currently needs explicit document-ID edges, not automatic character extraction; unsupported preparation remains unavailable."
+    "Contextual and late chunking belong to their engine indexers. Knowledge graph indexing must construct entities and relationships from text inside RAG Factory. Hierarchy construction also belongs to the engine.",
+    "Do not require prepared payloads from users or implement fallback strategies in Playground. Verify document support per mode before enabling execution."
   ],
   "references": [
     "https://github.com/rzepeda/rag-factory/blob/dev/src/rag_factory/core/index_payloads.py"
