@@ -10,7 +10,7 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 |---|---|---|---|---|
 | 1 | [REQ-022](backlog/REQ-022.json) | Package and deploy separate environments using existing infrastructure. | ready | ADR-006, ADR-007, ADR-008, ADR-015, ADR-018 |
 | 2 | [REQ-001](backlog/REQ-001.json) | Access the application using Google through Cloudflare Access. | ready | ADR-008, ADR-009 |
-| 3 | [REQ-002](backlog/REQ-002.json) | Allow only authorized identities to reach protected resources. | ready | REQ-001, ADR-009, [ADR-024 (draft)](../architecture/draft/ADR-024.json) |
+| 3 | [REQ-002](backlog/REQ-002.json) | Allow only authorized identities to reach protected resources. | ready | REQ-001, ADR-009, [ADR-024](../architecture/accepted/ADR-024.json) |
 | 4 | [REQ-004](backlog/REQ-004.json) | Register and select datasets without corpus exploration. | ready | ADR-015, ADR-016 |
 | 5 | [REQ-017](backlog/REQ-017.json) | Persist job and experiment provenance beyond container replacement. | ready | ADR-014, ADR-016, [ADR-026 (draft)](../architecture/draft/ADR-026.json) |
 | 6 | [REQ-016](backlog/REQ-016.json) | Record measurable operation durations and actual provider telemetry. | ready | ADR-016 |
@@ -31,7 +31,7 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 - **REQ-003 / ADR-019** — Resolve services through Service Controller and databases and other storage from deployment configuration. Check Playground’s dependency mapping against the imported RAG Factory revision. Verify provider readiness, compatible artifacts and parameter bounds separately. Identify a text indexing path and two retrieval modes that can use the resulting artifacts. Treat missing evidence as unknown. If no such combination exists, report the gap before promising comparison.
 - **REQ-021 / ADR-025** — Users restart interrupted jobs from scratch. ADR-025 still needs to define ownership detection and isolation of partial writes.
 - **REQ-006 / ADR-020** — Pass source documents directly to RAG Factory. Publish a distinct artifact per successful execution and mode. Preserve earlier indexes. Keep service-compatible modes visible but disabled until the engine can index text. Release can proceed with a subset of indexing modes. REQ-026 covers enabling additional modes independently as engine support becomes available.
-- **Deployment and persistence** — Resolve origin enforcement (ADR-024) before exposing routes and metadata storage (ADR-026) before implementing history. Apply ADR-022 isolation and single-run rules before live verification.
+- **Deployment and persistence** — Verify tunnel enforcement and rejection of direct origin requests (ADR-024) before exposing routes. Resolve metadata storage (ADR-026) before implementing history. Apply ADR-022 isolation and single-run rules before live verification.
 
 ## MVP demonstration
 

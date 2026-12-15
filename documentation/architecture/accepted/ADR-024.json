@@ -1,0 +1,17 @@
+{
+  "id": "ADR-024",
+  "title": "Origin identity verification",
+  "description": "Cloudflare Access authenticates users through Google and enforces access policies. Enable Protect with Access so cloudflared validates the application token before forwarding traffic to Caddy and FastAPI.",
+  "rationale": "Internal network access or spoofed headers must not bypass Cloudflare authorization.",
+  "status": "accepted",
+  "constraints": [
+    "Protect every application and API route in each environment. Configure cloudflared with the expected team and application audience. Reject missing or invalid tokens before forwarding requests.",
+    "Restrict the Playground routes in Caddy and the FastAPI origin to the validated tunnel path. Prevent direct LAN, host port, alternate hostname and container access from bypassing Access. Verify isolation before exposure.",
+    "Use only identity supplied by the verified boundary for execution history. Strip or overwrite untrusted identity headers. Keep login, session management and JWT validation outside FastAPI.",
+    "Protect state-changing requests against cross-site request forgery."
+  ],
+  "references": [
+    "https://developers.cloudflare.com/cloudflare-one/access-controls/",
+    "https://developers.cloudflare.com/tunnel/reference/origin-parameters/#access"
+  ]
+}
