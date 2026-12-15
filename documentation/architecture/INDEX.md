@@ -20,5 +20,6 @@ Only accepted records are binding. Drafts and rejected alternatives are retained
 | [ADR-014](accepted/ADR-014.json) | Persistent job execution lifecycle | Persist job state and outcomes independently of browser sessions and application process restarts. |
 | [ADR-015](accepted/ADR-015.json) | External runtime configuration and secrets | Keep deployment-specific configuration and credentials external to source and images using Server Manager conventions. |
 | [ADR-016](accepted/ADR-016.json) | Application execution history persistence | Persist application-owned job, retrieval, comparison and evaluation records beyond container replacement. |
+| [ADR-017](accepted/ADR-017.json) | CI/CD verification and release gate | Require passing automated tests for the exact revision before building its Docker image and publishing it to GHCR. |
 | [ADR-018](accepted/ADR-018.json) | Isolated development and production environments | Maintain separate development and production deployments, configuration, credentials and application/RAG data resources. |
 | [ADR-023](accepted/ADR-023.json) | Server-side live-service verification command | Provide an operator-invoked command in the deployed application to run real configured service and strategy tests, following the Genaiflow live-test pattern. |
