@@ -23,7 +23,7 @@ Canonical JSON records; ready means sufficiently specified, not implemented or h
 | [REQ-017](backlog/REQ-017.json) | Maintain execution history | Persist job and experiment provenance beyond container replacement. | Not set | ready |
 | [REQ-018](backlog/REQ-018.json) | Export experiment results | Export recorded indexing outcomes and ordered retrieval results as JSON. | Not set | ready |
 | [REQ-019](backlog/REQ-019.json) | Report service availability | Check services on configuration load and manual refresh, then update health from execution evidence. | Not set | ready |
-| [REQ-020](backlog/REQ-020.json) | Cancel running operations | Allow safe cancellation without misrepresenting external side effects. | Not set | draft |
+| [REQ-020](backlog/REQ-020.json) | Cancel running operations | Allow safe cancellation without misrepresenting external side effects. | Not set | ready |
 | [REQ-021](backlog/REQ-021.json) | Recover or report interrupted jobs | Mark interrupted jobs and let users restart from scratch. | Not set | ready |
 | [REQ-022](backlog/REQ-022.json) | Deploy through Server Manager | Package and deploy separate environments using existing infrastructure. | Not set | ready |
 | [REQ-023](backlog/REQ-023.json) | Run full live-service verification on the server | Provide a Genaiflow-style operator command for real services and RAG strategies. | Not set | ready |

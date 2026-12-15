@@ -3,11 +3,11 @@
     "id": "REQ-020",
     "title": "Cancel running operations",
     "description": "Allow safe cancellation without misrepresenting external side effects.",
-    "version": 1,
-    "status": "draft",
+    "version": 2,
+    "status": "ready",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T16:06:48-03:00",
     "implemented_at": null
   },
   "objective": "Allow safe cancellation without misrepresenting external side effects.",
@@ -20,7 +20,22 @@
     {
       "id": "REQ-020.02",
       "type": "state-driven",
-      "statement": "WHILE a running operation cannot be safely cancelled, the system SHALL report cancellation as unsupported or pending rather than completed."
+      "statement": "WHILE a cancellation request awaits confirmation, the system SHALL show cancellation as pending and preserve the actual terminal outcome if the job finishes first."
+    },
+    {
+      "id": "REQ-020.03",
+      "type": "event-driven",
+      "statement": "WHEN an authorized user cancels a running job, the system SHALL request immediate cancellation if RAG Factory supports it safely, otherwise request a cooperative stop at the next safe boundary if supported."
+    },
+    {
+      "id": "REQ-020.04",
+      "type": "unwanted",
+      "statement": "IF neither cancellation mechanism is supported, THEN the system SHALL report cancellation as unsupported and continue tracking the job."
+    },
+    {
+      "id": "REQ-020.05",
+      "type": "event-driven",
+      "statement": "WHEN a job is cancelled, the system SHALL keep incomplete artifacts unavailable and distinguish job cancellation from any unconfirmed external provider side effects."
     }
   ],
   "acceptance_criteria": [
@@ -51,15 +66,56 @@
       "then": [
         "the UI does not report completed cancellation until confirmed"
       ]
+    },
+    {
+      "id": "AC-020.03",
+      "requirement_ids": [
+        "REQ-020.03"
+      ],
+      "scenario": "Immediate cancellation",
+      "given": [
+        "safe immediate cancellation is supported"
+      ],
+      "when": "an authorized user requests cancellation",
+      "then": [
+        "the system requests an immediate stop and marks the job cancelled only after confirmation"
+      ]
+    },
+    {
+      "id": "AC-020.04",
+      "requirement_ids": [
+        "REQ-020.04"
+      ],
+      "scenario": "Unsupported cancellation",
+      "given": [
+        "neither immediate nor cooperative cancellation is supported"
+      ],
+      "when": "an authorized user requests cancellation",
+      "then": [
+        "the user sees cancellation is unsupported and the actual job status remains visible"
+      ]
+    },
+    {
+      "id": "AC-020.05",
+      "requirement_ids": [
+        "REQ-020.05",
+        "REQ-020.03"
+      ],
+      "scenario": "Cooperative cancellation during an external call",
+      "given": [
+        "only cooperative cancellation is supported and an external call may continue"
+      ],
+      "when": "an authorized user requests cancellation",
+      "then": [
+        "the system requests a cooperative stop, shows pending until the next confirmed safe stop, keeps partial output unavailable and indicates that external processing may continue"
+      ]
     }
   ],
   "dependencies": [
     "ADR-014",
     "ADR-025"
   ],
-  "open_questions": [
-    "Confirm worker cancellation and provider-side effects policy."
-  ],
+  "open_questions": [],
   "implementation": {},
   "verification": {
     "results": [
@@ -70,6 +126,21 @@
       },
       {
         "acceptance_criteria_id": "AC-020.02",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-020.03",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-020.04",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-020.05",
         "status": "pending",
         "evidence": []
       }
