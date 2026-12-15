@@ -6,7 +6,8 @@
   "status": "draft",
   "constraints": [
     "Contextual and late chunking belong to their engine indexers. Knowledge graph indexing must construct entities and relationships from text inside RAG Factory. Hierarchy construction also belongs to the engine.",
-    "Do not require prepared payloads from users or implement fallback strategies in Playground. Verify document support per mode before enabling execution."
+    "Do not require prepared payloads from users or implement fallback strategies in Playground. Verify document support per mode before enabling execution.",
+    "Evaluate raw-text indexing support independently for each engine revision and mode. Release can proceed with a subset of modes."
   ],
   "references": [
     "https://github.com/rzepeda/rag-factory/blob/dev/src/rag_factory/core/index_payloads.py"

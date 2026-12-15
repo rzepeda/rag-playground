@@ -29,4 +29,4 @@ Canonical JSON records; ready means sufficiently specified, not implemented or h
 | [REQ-023](backlog/REQ-023.json) | Run full live-service verification on the server | Provide a Genaiflow-style operator command for real services and RAG strategies. | Not set | ready |
 | [REQ-024](backlog/REQ-024.json) | Automated verification and release evidence | Require passing automated tests for production deployment and recommend live verification. | Not set | ready |
 | [REQ-025](backlog/REQ-025.json) | Configure services, models and storage | Use Service Controller defaults with per-experiment model overrides and deployment-configured storage. | Not set | ready |
-| [REQ-026](backlog/REQ-026.json) | Index text with specialized RAG Factory strategies | Verify that specialized RAG Factory indexers accept documents and derive their own inputs. | Not set | draft |
+| [REQ-026](backlog/REQ-026.json) | Index text with specialized RAG Factory strategies | Enable specialized indexing modes independently as RAG Factory supports raw text. | Not set | ready |

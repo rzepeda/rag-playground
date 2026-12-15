@@ -30,7 +30,7 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 
 - **REQ-003 / ADR-019** — Resolve services through Service Controller and databases and other storage from deployment configuration. Verify how the engine exposes capabilities, provider readiness, compatible artifacts and parameter bounds. Identify a text indexing path and two retrieval modes that can use the resulting artifacts. Treat missing evidence as unknown. If no such combination exists, report the gap before promising comparison.
 - **REQ-021 / ADR-025** — Users restart interrupted jobs from scratch. ADR-025 still needs to define ownership detection and isolation of partial writes.
-- **REQ-006 / ADR-020** — Pass source documents directly to RAG Factory. Publish a distinct artifact per successful execution and mode. Preserve earlier indexes. Keep service-compatible modes visible but disabled until the engine can index text. Specialized mode coverage remains in REQ-026.
+- **REQ-006 / ADR-020** — Pass source documents directly to RAG Factory. Publish a distinct artifact per successful execution and mode. Preserve earlier indexes. Keep service-compatible modes visible but disabled until the engine can index text. Release can proceed with a subset of indexing modes. REQ-026 covers enabling additional modes independently as engine support becomes available.
 - **Deployment and persistence** — Resolve origin enforcement (ADR-024) before exposing routes, metadata storage (ADR-026) before implementing history and regression isolation (ADR-022) before live verification. Draft proposals remain open.
 
 ## MVP demonstration

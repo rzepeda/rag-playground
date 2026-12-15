@@ -2,35 +2,40 @@
   "metadata": {
     "id": "REQ-026",
     "title": "Index text with specialized RAG Factory strategies",
-    "description": "Verify that specialized RAG Factory indexers accept documents and derive their own inputs.",
-    "version": 2,
-    "status": "draft",
+    "description": "Enable specialized indexing modes independently as RAG Factory supports raw text.",
+    "version": 3,
+    "status": "ready",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:44:02-03:00",
+    "updated_at": "2026-12-15T16:23:15-03:00",
     "implemented_at": null
   },
-  "objective": "Verify that specialized RAG Factory indexers accept documents and derive their own inputs.",
+  "objective": "Enable specialized indexing modes independently as RAG Factory supports raw text.",
   "requirements": [
     {
       "id": "REQ-026.01",
       "type": "event-driven",
-      "statement": "WHEN contextual indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to chunk each document using its source context."
+      "statement": "WHEN supported raw-text contextual indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to chunk each document using its source context."
     },
     {
       "id": "REQ-026.02",
       "type": "event-driven",
-      "statement": "WHEN late_chunking indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to derive tokens and spans and perform late chunking."
+      "statement": "WHEN supported raw-text late chunking is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to derive tokens and spans and perform late chunking."
     },
     {
       "id": "REQ-026.03",
       "type": "event-driven",
-      "statement": "WHEN knowledge_graph indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to build the knowledge graph from text, extracting entities and relationships."
+      "statement": "WHEN supported raw-text knowledge graph indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to build the knowledge graph from text, extracting entities and relationships."
     },
     {
       "id": "REQ-026.04",
       "type": "event-driven",
-      "statement": "WHEN hierarchical indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to construct the document hierarchy."
+      "statement": "WHEN supported raw-text hierarchical indexing is requested, the system SHALL submit source documents to RAG Factory and rely on its indexer to construct the document hierarchy."
+    },
+    {
+      "id": "REQ-026.05",
+      "type": "event-driven",
+      "statement": "WHEN evaluating the deployed RAG Factory revision, the system SHALL enable each indexing mode independently once raw-text support is verified and its other prerequisites are met. Missing raw-text support for another mode SHALL NOT block release."
     }
   ],
   "acceptance_criteria": [
@@ -94,6 +99,34 @@
         "the request contains no caller-prepared parent or child mappings",
         "the engine returns a completed index artifact"
       ]
+    },
+    {
+      "id": "AC-026.05",
+      "requirement_ids": [
+        "REQ-026.05"
+      ],
+      "scenario": "Release with partial strategy support",
+      "given": [
+        "contextual indexing accepts text but graph indexing requires prepared edges and all service dependencies are satisfied"
+      ],
+      "when": "the available indexing modes are evaluated",
+      "then": [
+        "contextual indexing is enabled, graph indexing remains disabled with an explanation and the missing graph capability does not block release"
+      ]
+    },
+    {
+      "id": "AC-026.06",
+      "requirement_ids": [
+        "REQ-026.05"
+      ],
+      "scenario": "Enable a newly supported mode",
+      "given": [
+        "the upgraded engine now supports graph construction from text and all other graph prerequisites are met"
+      ],
+      "when": "Playground refreshes capabilities for the upgraded revision",
+      "then": [
+        "graph indexing becomes available without requiring prepared edges or waiting for other modes"
+      ]
     }
   ],
   "dependencies": [
@@ -102,9 +135,7 @@
     "REQ-004",
     "REQ-006"
   ],
-  "open_questions": [
-    "Which RAG Factory revisions expose and verify document-based indexing for each specialized mode?"
-  ],
+  "open_questions": [],
   "implementation": {},
   "verification": {
     "results": [
@@ -125,6 +156,16 @@
       },
       {
         "acceptance_criteria_id": "AC-026.04",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-026.05",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-026.06",
         "status": "pending",
         "evidence": []
       }
