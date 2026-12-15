@@ -7,7 +7,7 @@
   "constraints": [
     "Run automated verification on every push to dev and main only, including merges. Do not trigger separate pull request runs.",
     "Keep private services outside ordinary CI.",
-    "Access to advisory reports remains open."
+    "Keep advisory live verification JSON reports and execution logs on the homeserver filesystem only. Identify the tested revision in each run. Do not publish live reports through Playground or GitHub Actions."
   ],
   "references": [
     "https://github.com/rzepeda/matma-js",

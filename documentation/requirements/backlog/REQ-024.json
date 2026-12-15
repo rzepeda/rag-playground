@@ -3,11 +3,11 @@
     "id": "REQ-024",
     "title": "Automated verification and release evidence",
     "description": "Require passing automated tests for production deployment and recommend live verification.",
-    "version": 3,
-    "status": "draft",
+    "version": 4,
+    "status": "ready",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T16:12:17-03:00",
+    "updated_at": "2026-12-15T16:14:13-03:00",
     "implemented_at": null
   },
   "objective": "Require passing automated tests for production deployment and recommend live verification.",
@@ -20,7 +20,7 @@
     {
       "id": "REQ-024.02",
       "type": "event-driven",
-      "statement": "WHEN a release candidate is reviewed, the system SHALL show its automated test results and identify any matching live report as advisory, indicating when no matching report is available."
+      "statement": "WHEN an operator reviews a release candidate, the system SHALL make automated test results available through GitHub Actions and any advisory live verification JSON reports and execution logs available only on the homeserver filesystem, identifiable by tested revision."
     },
     {
       "id": "REQ-024.03",
@@ -53,13 +53,15 @@
       "requirement_ids": [
         "REQ-024.02"
       ],
-      "scenario": "make the isolated CI results and matching live-service verification evidence available",
+      "scenario": "Review advisory evidence directly on the homeserver",
       "given": [
         "a candidate image or commit and a server report exist"
       ],
       "when": "the operator reviews release readiness",
       "then": [
-        "the report can be matched to the exact tested candidate and incomplete evidence is visible"
+        "the operator can match the JSON report and execution logs on the server filesystem to the exact candidate and identify incomplete results",
+        "GitHub Actions shows automated results without uploading live reports or logs",
+        "Playground exposes no live verification reports through its UI or API"
       ]
     },
     {
@@ -126,9 +128,7 @@
     "ADR-023",
     "REQ-023"
   ],
-  "open_questions": [
-    "How should operators access matching live reports during release review?"
-  ],
+  "open_questions": [],
   "implementation": {},
   "verification": {
     "results": [
