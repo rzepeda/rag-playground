@@ -3,7 +3,7 @@
   "title": "Strategy input preparation boundary",
   "description": "Playground submits document text, identity and provenance. RAG Factory owns every indexing strategy and derives all strategy-specific inputs internally.",
   "rationale": "Current strategy payloads differ; reproducing preprocessing in Playground would create another engine.",
-  "status": "draft",
+  "status": "accepted",
   "constraints": [
     "Contextual and late chunking belong to their engine indexers. Knowledge graph indexing must construct entities and relationships from text inside RAG Factory. Hierarchy construction also belongs to the engine.",
     "Do not require prepared payloads from users or implement fallback strategies in Playground. Verify document support per mode before enabling execution.",

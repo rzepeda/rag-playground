@@ -17,7 +17,7 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 | 7 | [REQ-003](backlog/REQ-003.json) | Match Playground’s strategy dependency mapping to available services and storage. | ready | [ADR-019](../architecture/accepted/ADR-019.json) |
 | 8 | [REQ-005](backlog/REQ-005.json) | Choose independent named indexing modes. | ready | REQ-003, REQ-004, ADR-013 |
 | 9 | [REQ-021](backlog/REQ-021.json) | Mark interrupted jobs and let users restart from scratch. | ready | ADR-014, [ADR-025 (draft)](../architecture/draft/ADR-025.json) |
-| 10 | [REQ-006](backlog/REQ-006.json) | Submit source documents directly to RAG Factory for each selected indexing mode. | ready | REQ-005, REQ-021, ADR-013, [ADR-020 (draft)](../architecture/draft/ADR-020.json) |
+| 10 | [REQ-006](backlog/REQ-006.json) | Submit source documents directly to RAG Factory for each selected indexing mode. | ready | REQ-005, REQ-021, ADR-013, [ADR-020](../architecture/accepted/ADR-020.json) |
 | 11 | [REQ-007](backlog/REQ-007.json) | Inspect durable indexing progress without fabricated percentages. | ready | REQ-006, ADR-014 |
 | 12 | [REQ-009](backlog/REQ-009.json) | Choose ready retrieval modes independently of indexing. | ready | REQ-003, ADR-013 |
 | 13 | [REQ-013](backlog/REQ-013.json) | Accept bounded parameters supported by the selected strategy. | ready | [ADR-019](../architecture/accepted/ADR-019.json) |
