@@ -43,4 +43,4 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 
 ## Deferred
 
-Incremental indexing (008), benchmark sets and quality metrics (014–015), export (018), standalone health reporting (019), cancellation (020), release automation (024), multiple profiles (025) and specialized indexing from text (026) stay in the [backlog](BACKLOG.md). This sprint targets a working development deployment. Production release policy remains open under ADR-017.
+Incremental indexing (008), benchmark sets and quality metrics (014–015), export (018), standalone health reporting (019), cancellation (020), release automation (024), multiple profiles (025) and specialized indexing from text (026) stay in the [backlog](BACKLOG.md). This sprint targets a working development deployment. Production deployment requires passing automated tests. Live checks are advisory. CI triggers and report access remain open under ADR-017.

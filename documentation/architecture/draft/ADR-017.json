@@ -1,11 +1,12 @@
 {
   "id": "ADR-017",
   "title": "CI/CD verification and release gate",
-  "description": "Run isolated automated verification in CI; use operator-initiated real-service verification on the homeserver. Proposed release procedure requires a passing report for the exact release candidate.",
+  "description": "Require passing isolated automated tests for the exact production candidate. Recommend operator-initiated live verification on the homeserver. Missing, incomplete or failed live reports never block deployment.",
   "rationale": "The private AI and storage services should not be exposed to hosted CI; live verification follows Genaiflow.",
   "status": "draft",
   "constraints": [
-    "Open decision: manual release review versus technical enforcement, and exact CI trigger and release evidence policy. No private-service access from ordinary CI."
+    "Keep private services outside ordinary CI.",
+    "CI triggers and access to advisory reports remain open."
   ],
   "references": [
     "https://github.com/rzepeda/matma-js",
