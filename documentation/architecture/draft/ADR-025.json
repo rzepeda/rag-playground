@@ -1,0 +1,14 @@
+{
+  "id": "ADR-025",
+  "title": "Durable worker and recovery mechanism",
+  "description": "Proposed: persistent queue and independent worker process, initially using explicit retry after interruption rather than automatic resume.",
+  "rationale": "Container replacement can interrupt external writes; durable state does not imply safe resumption.",
+  "status": "draft",
+  "constraints": [
+    "Decide worker topology, durable claims/leases, locking, cancellation, retry and partial-index quarantine. Do not invent progress percentages."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-manager",
+    "https://github.com/rzepeda/rag-factory/blob/dev/src/rag_factory/observability.py"
+  ]
+}

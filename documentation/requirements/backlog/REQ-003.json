@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "id": "REQ-003",
+    "title": "Discover available RAG capabilities",
+    "description": "Present available modes and readiness without hardcoded claims.",
+    "version": 1,
+    "status": "draft",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Present available modes and readiness without hardcoded claims.",
+  "requirements": [
+    {
+      "id": "REQ-003.01",
+      "type": "event-driven",
+      "statement": "WHEN a configuration is selected, the system SHALL display its supported, configured, operational and ready indexing and retrieval modes with reasons for unavailable modes."
+    },
+    {
+      "id": "REQ-003.02",
+      "type": "unwanted",
+      "statement": "IF capability evidence is missing, THEN the system SHALL not label the mode ready."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-003.01",
+      "requirement_ids": [
+        "REQ-003.01"
+      ],
+      "scenario": "display its supported, configured, operational and ready indexing and retrieval modes with reasons for unavailable modes",
+      "given": [
+        "the configuration contains ready and unavailable strategies"
+      ],
+      "when": "the user opens the mode selector",
+      "then": [
+        "each mode shows its actual readiness or an explicit unknown state"
+      ]
+    },
+    {
+      "id": "AC-003.02",
+      "requirement_ids": [
+        "REQ-003.02"
+      ],
+      "scenario": "not label the mode ready",
+      "given": [
+        "provider health or index compatibility is unknown"
+      ],
+      "when": "the mode is displayed",
+      "then": [
+        "the mode is not advertised as executable"
+      ]
+    }
+  ],
+  "dependencies": [
+    "ADR-019"
+  ],
+  "open_questions": [
+    "Verify public capability discovery and provider preflight contract in the pinned engine; establish how readiness is exposed without duplicating strategy registry."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-003.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-003.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "id": "REQ-014",
+    "title": "Execute benchmark query sets",
+    "description": "Run repeatable evaluations on versioned queries and relevance judgments.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Run repeatable evaluations on versioned queries and relevance judgments.",
+  "requirements": [
+    {
+      "id": "REQ-014.01",
+      "type": "event-driven",
+      "statement": "WHEN the user selects a benchmark dataset and compatible modes, the system SHALL execute each specified query with recorded evaluation settings."
+    },
+    {
+      "id": "REQ-014.02",
+      "type": "unwanted",
+      "statement": "IF a benchmark lacks required relevance judgments, THEN the system SHALL report the affected quality metrics as unavailable."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-014.01",
+      "requirement_ids": [
+        "REQ-014.01"
+      ],
+      "scenario": "execute each specified query with recorded evaluation settings",
+      "given": [
+        "a versioned query set and compatible indexes exist"
+      ],
+      "when": "evaluation is started",
+      "then": [
+        "per-query results and the dataset revision are recorded"
+      ]
+    },
+    {
+      "id": "AC-014.02",
+      "requirement_ids": [
+        "REQ-014.02"
+      ],
+      "scenario": "report the affected quality metrics as unavailable",
+      "given": [
+        "a query has no relevance judgments"
+      ],
+      "when": "evaluation runs",
+      "then": [
+        "unavailable metrics are identified rather than fabricated"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-010",
+    "REQ-015",
+    "ADR-016"
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-014.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-014.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

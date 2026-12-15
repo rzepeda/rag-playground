@@ -1,0 +1,13 @@
+{
+  "id": "ADR-021",
+  "title": "Named configuration profiles",
+  "description": "Proposed: support multiple externally managed, named, read-only RAG Factory configuration profiles, selected per execution.",
+  "rationale": "Experimentation requires reproducible provider, model, parameter and index combinations.",
+  "status": "draft",
+  "constraints": [
+    "Confirm initial profile scope and configuration revision mechanism; no browser YAML editor by default."
+  ],
+  "references": [
+    "https://github.com/rzepeda/rag-factory"
+  ]
+}

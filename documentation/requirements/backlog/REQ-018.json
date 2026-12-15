@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "id": "REQ-018",
+    "title": "Export experiment results",
+    "description": "Export recorded results for reproducible offline analysis.",
+    "version": 1,
+    "status": "draft",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Export recorded results for reproducible offline analysis.",
+  "requirements": [
+    {
+      "id": "REQ-018.01",
+      "type": "event-driven",
+      "statement": "WHEN the user exports an experiment, the system SHALL provide a machine-readable export of the recorded query settings, results, metrics and provenance."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-018.01",
+      "requirement_ids": [
+        "REQ-018.01"
+      ],
+      "scenario": "provide a machine-readable export of the recorded query settings, results, metrics and provenance",
+      "given": [
+        "a completed comparison is available"
+      ],
+      "when": "the user exports it",
+      "then": [
+        "the export contains the recorded results and settings without credentials"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-017"
+  ],
+  "open_questions": [
+    "Confirm desired export formats and whether full retrieved source text is included or referenced."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-018.01",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

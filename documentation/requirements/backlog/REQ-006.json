@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "id": "REQ-006",
+    "title": "Execute indexing",
+    "description": "Submit and execute named indexing operations using RAG Factory.",
+    "version": 1,
+    "status": "draft",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Submit and execute named indexing operations using RAG Factory.",
+  "requirements": [
+    {
+      "id": "REQ-006.01",
+      "type": "event-driven",
+      "statement": "WHEN a valid indexing request is accepted, the system SHALL persist a job referencing its corpus revision, configuration and selected modes."
+    },
+    {
+      "id": "REQ-006.02",
+      "type": "event-driven",
+      "statement": "WHEN a named indexing operation completes successfully, the system SHALL record its actual index artifact metadata."
+    },
+    {
+      "id": "REQ-006.03",
+      "type": "unwanted",
+      "statement": "IF an indexing mode fails, THEN the system SHALL record the failure without advertising its incomplete artifact as ready."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-006.01",
+      "requirement_ids": [
+        "REQ-006.01"
+      ],
+      "scenario": "persist a job referencing its corpus revision, configuration and selected modes",
+      "given": [
+        "a prepared corpus and compatible configuration exist"
+      ],
+      "when": "the user submits an indexing request",
+      "then": [
+        "a persistent job identifier is returned"
+      ]
+    },
+    {
+      "id": "AC-006.02",
+      "requirement_ids": [
+        "REQ-006.02"
+      ],
+      "scenario": "record its actual index artifact metadata",
+      "given": [
+        "a queued indexing mode executes successfully"
+      ],
+      "when": "RAG Factory returns a manifest",
+      "then": [
+        "the manifest or exported bundle reference is associated with the job"
+      ]
+    },
+    {
+      "id": "AC-006.03",
+      "requirement_ids": [
+        "REQ-006.03"
+      ],
+      "scenario": "record the failure without advertising its incomplete artifact as ready",
+      "given": [
+        "a provider fails during indexing"
+      ],
+      "when": "the operation ends",
+      "then": [
+        "the failure is visible and the incomplete index is not ready"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-005",
+    "REQ-021",
+    "ADR-013",
+    "ADR-020"
+  ],
+  "open_questions": [
+    "Resolve the engine input-preparation boundary and artifact/storage isolation for selected modes."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-006.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-006.02",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-006.03",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "id": "",
+    "title": "",
+    "description": "",
+    "version": 1,
+    "status": "draft",
+    "priority": null,
+    "created_at": "",
+    "updated_at": "",
+    "implemented_at": null
+  },
+  "objective": "",
+  "scope": {
+    "included": [],
+    "excluded": []
+  },
+  "requirements": [
+    {
+      "id": "",
+      "type": "",
+      "statement": ""
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "",
+      "requirement_ids": [],
+      "scenario": "",
+      "given": [],
+      "when": "",
+      "then": []
+    }
+  ],
+  "design_specification": {
+    "overview": "",
+    "architecture": "",
+    "components": [],
+    "interfaces": [],
+    "user_experience": "",
+    "data_model": "",
+    "assets": [
+      {
+        "id": "",
+        "description": "",
+        "specifications": {},
+        "path": null,
+        "status": "pending"
+      }
+    ],
+    "design_decisions": []
+  },
+  "constraints": [],
+  "dependencies": [],
+  "assumptions": [],
+  "open_questions": [],
+  "implementation": {
+    "summary": "",
+    "technical_decisions": [],
+    "files_created": [],
+    "files_modified": [],
+    "deviations": [],
+    "known_limitations": [],
+    "commit_references": []
+  },
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "",
+        "status": "pending",
+        "method": "",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null,
+      "notes": ""
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ADR-002",
+  "title": "RAG Factory owns RAG behavior",
+  "description": "Consume RAG Factory through its interfaces; do not reproduce its algorithms or access its index databases directly.",
+  "rationale": "Avoid a second RAG framework and maintain provider neutrality.",
+  "status": "accepted",
+  "constraints": [
+    "Playground owns application coordination and presentation; RAG Factory owns strategies, adapters and index persistence."
+  ],
+  "references": [
+    "https://github.com/rzepeda/rag-factory"
+  ]
+}

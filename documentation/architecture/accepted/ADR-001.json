@@ -1,0 +1,13 @@
+{
+  "id": "ADR-001",
+  "title": "Independent application repository",
+  "description": "Maintain RAG Playground in its own repository and release lifecycle, separate from RAG Factory.",
+  "rationale": "A real external consumer exposes integration gaps without coupling the engine to a specific UI.",
+  "status": "accepted",
+  "constraints": [
+    "No application frontend inside RAG Factory."
+  ],
+  "references": [
+    "https://github.com/rzepeda/rag-factory"
+  ]
+}

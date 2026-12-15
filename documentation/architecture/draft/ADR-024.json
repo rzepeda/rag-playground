@@ -1,0 +1,13 @@
+{
+  "id": "ADR-024",
+  "title": "Origin identity verification",
+  "description": "Proposed: verify Cloudflare Access JWT signature, issuer, expiry and audience in FastAPI, or establish an equivalent fail-closed origin enforcement mechanism.",
+  "rationale": "Internal network access or spoofed headers must not bypass Cloudflare authorization.",
+  "status": "draft",
+  "constraints": [
+    "Confirm trusted origin mechanism and identity propagation; reject unsigned or invalid identity and protect state-changing requests."
+  ],
+  "references": [
+    "https://developers.cloudflare.com/cloudflare-one/access-controls/"
+  ]
+}

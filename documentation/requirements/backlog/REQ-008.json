@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "id": "REQ-008",
+    "title": "Incremental indexing",
+    "description": "Add documents while preserving valid existing data when supported.",
+    "version": 1,
+    "status": "draft",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Add documents while preserving valid existing data when supported.",
+  "requirements": [
+    {
+      "id": "REQ-008.01",
+      "type": "event-driven",
+      "statement": "WHEN an incremental indexing request targets a compatible index with supported update semantics, the system SHALL submit only the supported incremental operation."
+    },
+    {
+      "id": "REQ-008.02",
+      "type": "unwanted",
+      "statement": "IF safe incremental updates are not supported, THEN the system SHALL identify the limitation without silently rebuilding or corrupting the index."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-008.01",
+      "requirement_ids": [
+        "REQ-008.01"
+      ],
+      "scenario": "submit only the supported incremental operation",
+      "given": [
+        "an existing index and a new corpus revision are available"
+      ],
+      "when": "the user requests incremental indexing",
+      "then": [
+        "the existing valid content and the new content are retrievable"
+      ]
+    },
+    {
+      "id": "AC-008.02",
+      "requirement_ids": [
+        "REQ-008.02"
+      ],
+      "scenario": "identify the limitation without silently rebuilding or corrupting the index",
+      "given": [
+        "the configured strategy cannot guarantee safe updates"
+      ],
+      "when": "the user requests an incremental operation",
+      "then": [
+        "the request is refused or explicitly identified as requiring rebuild"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-006",
+    "ADR-019",
+    "ADR-025"
+  ],
+  "open_questions": [
+    "Verify engine/provider update, document removal and manifest publication semantics."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-008.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-008.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

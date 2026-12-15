@@ -1,0 +1,14 @@
+{
+  "id": "ADR-023",
+  "title": "Server-side live-service verification command",
+  "description": "Provide an operator-invoked command in the deployed application to run real configured service and strategy tests, following the Genaiflow live-test pattern.",
+  "rationale": "The user explicitly requested full-service verification on the server rather than requiring CI access to private services.",
+  "status": "accepted",
+  "constraints": [
+    "No mocks or silent provider fallback; dedicated test data, explicit results, independent from ordinary CI. Report missing coverage and distinguish skipped from passed cases."
+  ],
+  "references": [
+    "https://github.com/rzepeda/Genaiflow/blob/master/docs/testing/LIVE_NODE_TESTS.md",
+    "https://github.com/rzepeda/rag-factory"
+  ]
+}

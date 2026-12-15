@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "id": "REQ-022",
+    "title": "Deploy through Server Manager",
+    "description": "Package and deploy separate environments using existing infrastructure.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Package and deploy separate environments using existing infrastructure.",
+  "requirements": [
+    {
+      "id": "REQ-022.01",
+      "type": "event-driven",
+      "statement": "WHEN an eligible image is published and the corresponding Server Manager contract is installed, the system SHALL be deployable using the existing manager and Caddy routing."
+    },
+    {
+      "id": "REQ-022.02",
+      "type": "ubiquitous",
+      "statement": "The system SHALL isolate development and production application data, credentials and RAG resources."
+    },
+    {
+      "id": "REQ-022.03",
+      "type": "ubiquitous",
+      "statement": "The system SHALL use external runtime configuration and secrets without packaging them into the image."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-022.01",
+      "requirement_ids": [
+        "REQ-022.01"
+      ],
+      "scenario": "be deployable using the existing manager and Caddy routing",
+      "given": [
+        "a dev image and its deployment contract are available"
+      ],
+      "when": "the manager deploys it",
+      "then": [
+        "the dev container serves its health endpoint and application route"
+      ]
+    },
+    {
+      "id": "AC-022.02",
+      "requirement_ids": [
+        "REQ-022.02"
+      ],
+      "scenario": "isolate development and production application data, credentials and RAG resources",
+      "given": [
+        "dev and production deployments exist"
+      ],
+      "when": "the operator runs a dev indexing job",
+      "then": [
+        "production data and indexes remain unchanged"
+      ]
+    },
+    {
+      "id": "AC-022.03",
+      "requirement_ids": [
+        "REQ-022.03"
+      ],
+      "scenario": "use external runtime configuration and secrets without packaging them into the image",
+      "given": [
+        "a deployment requires credentials"
+      ],
+      "when": "the image and deployment configuration are inspected",
+      "then": [
+        "credentials are supplied externally and are absent from the image"
+      ]
+    }
+  ],
+  "dependencies": [
+    "ADR-006",
+    "ADR-007",
+    "ADR-008",
+    "ADR-015",
+    "ADR-018"
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-022.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-022.02",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-022.03",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

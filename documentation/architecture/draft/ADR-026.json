@@ -1,0 +1,14 @@
+{
+  "id": "ADR-026",
+  "title": "Application metadata storage technology",
+  "description": "Proposed: dedicated PostgreSQL metadata database and mounted filesystem for corpora, artifact bundles and large results.",
+  "rationale": "Reuse existing PostgreSQL infrastructure and persist state outside the container.",
+  "status": "draft",
+  "constraints": [
+    "Confirm database choice, resource mappings, migrations, retention and backup strategy; isolate dev/prod."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-manager",
+    "https://github.com/rzepeda/server-app-starter"
+  ]
+}

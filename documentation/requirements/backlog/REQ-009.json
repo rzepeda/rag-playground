@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "id": "REQ-009",
+    "title": "Select retrieval modes",
+    "description": "Choose ready retrieval modes independently of indexing.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Choose ready retrieval modes independently of indexing.",
+  "requirements": [
+    {
+      "id": "REQ-009.01",
+      "type": "event-driven",
+      "statement": "WHEN the user selects a compatible index context, the system SHALL allow selection of one or more ready retrieval modes."
+    },
+    {
+      "id": "REQ-009.02",
+      "type": "unwanted",
+      "statement": "IF a required source index is absent or incompatible, THEN the system SHALL prevent execution of the dependent mode."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-009.01",
+      "requirement_ids": [
+        "REQ-009.01"
+      ],
+      "scenario": "allow selection of one or more ready retrieval modes",
+      "given": [
+        "keyword and hybrid retrieval are ready"
+      ],
+      "when": "the user selects them",
+      "then": [
+        "both are included as separate requested executions"
+      ]
+    },
+    {
+      "id": "AC-009.02",
+      "requirement_ids": [
+        "REQ-009.02"
+      ],
+      "scenario": "prevent execution of the dependent mode",
+      "given": [
+        "a hybrid mode lacks a compatible source"
+      ],
+      "when": "the user attempts retrieval",
+      "then": [
+        "the missing or incompatible dependency is reported"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-003",
+    "ADR-013"
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-009.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-009.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

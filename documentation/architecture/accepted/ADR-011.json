@@ -1,0 +1,13 @@
+{
+  "id": "ADR-011",
+  "title": "MATMA Python verification",
+  "description": "Apply MATMA PY to backend modules, mirrored tests and centralized mocks; use the four verification tiers.",
+  "rationale": "Keep Python verification deterministic and consistent with existing projects.",
+  "status": "accepted",
+  "constraints": [
+    "Python module identity, one real unit, exactly two real interaction partners, business boundary mocks, no mocks in full regression."
+  ],
+  "references": [
+    "https://github.com/rzepeda/matma-py"
+  ]
+}

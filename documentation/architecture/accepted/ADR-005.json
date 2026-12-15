@@ -1,0 +1,13 @@
+{
+  "id": "ADR-005",
+  "title": "Python backend using FastAPI",
+  "description": "Use FastAPI as the Python application backend and serve native static frontend assets and the application API from the same origin.",
+  "rationale": "A thin Python layer fits RAG Factory and avoids an unnecessary second frontend server.",
+  "status": "accepted",
+  "constraints": [
+    "Keep HTTP transport separate from application workflows and engine integration."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-app-starter"
+  ]
+}

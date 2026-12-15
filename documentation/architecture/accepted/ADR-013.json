@@ -1,0 +1,13 @@
+{
+  "id": "ADR-013",
+  "title": "Independent indexing and retrieval operations",
+  "description": "Expose indexing and retrieval as independent operations with selectable modes; compatible indexes can be reused.",
+  "rationale": "Enable controlled comparisons and avoid mandatory reindexing before retrieval.",
+  "status": "accepted",
+  "constraints": [
+    "Distinguish separate strategy runs from a composite hybrid strategy."
+  ],
+  "references": [
+    "https://github.com/rzepeda/rag-factory"
+  ]
+}

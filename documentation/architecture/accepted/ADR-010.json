@@ -1,0 +1,13 @@
+{
+  "id": "ADR-010",
+  "title": "MATMA JavaScript verification",
+  "description": "Apply MATMA JS to native JavaScript source and tests, including public-symbol mirroring, centralized strict mocks and persisted impact analysis.",
+  "rationale": "Use the established agent-oriented testing methodology for the browser layer.",
+  "status": "accepted",
+  "constraints": [
+    "Use native supported JS patterns; test runner executes tests, not MATMA. Pin a verified revision."
+  ],
+  "references": [
+    "https://github.com/rzepeda/matma-js"
+  ]
+}

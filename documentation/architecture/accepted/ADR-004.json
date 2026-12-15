@@ -1,0 +1,13 @@
+{
+  "id": "ADR-004",
+  "title": "Frontend separation of responsibilities",
+  "description": "Separate semantic HTML, CSS styling, JavaScript interactions, application state and HTTP API communication.",
+  "rationale": "Keep browser responsibilities independently understandable and testable.",
+  "status": "accepted",
+  "constraints": [
+    "No inline scripts or styling; API communication isolated in native modules."
+  ],
+  "references": [
+    "https://github.com/rzepeda/matma-js"
+  ]
+}

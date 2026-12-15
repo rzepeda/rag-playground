@@ -1,0 +1,13 @@
+{
+  "id": "ADR-007",
+  "title": "Server App Starter deployment conventions",
+  "description": "Use Server App Starter as the deployment and CI/CD guideline, adapting it for a native web frontend and Python backend.",
+  "rationale": "Maintain consistency with other homeserver applications without inheriting irrelevant technologies.",
+  "status": "accepted",
+  "constraints": [
+    "Exclude Flutter, Android APK production and APK distribution from this application."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-app-starter"
+  ]
+}

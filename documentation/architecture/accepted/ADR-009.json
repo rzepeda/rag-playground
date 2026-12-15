@@ -1,0 +1,13 @@
+{
+  "id": "ADR-009",
+  "title": "Cloudflare Access authentication authority",
+  "description": "Delegate authentication, access policies and session management to Cloudflare Access using Google as identity provider.",
+  "rationale": "The user prefers Cloudflare rather than application-managed Google OAuth.",
+  "status": "accepted",
+  "constraints": [
+    "No custom login, password database or application OAuth flow. Trust identity only after a verified Cloudflare Access boundary; fail closed. Exact origin validation mechanism is ADR-024."
+  ],
+  "references": [
+    "https://developers.cloudflare.com/cloudflare-one/access-controls/"
+  ]
+}

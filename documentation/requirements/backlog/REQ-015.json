@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "id": "REQ-015",
+    "title": "Calculate evaluation metrics",
+    "description": "Measure retrieval quality independently of generation and software tests.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Measure retrieval quality independently of generation and software tests.",
+  "requirements": [
+    {
+      "id": "REQ-015.01",
+      "type": "event-driven",
+      "statement": "WHEN retrieved identifiers and relevance judgments are available, the system SHALL calculate recall at K and reciprocal rank using the agreed evaluation contract."
+    },
+    {
+      "id": "REQ-015.02",
+      "type": "unwanted",
+      "statement": "IF the data cannot support a metric, THEN the system SHALL report it as unavailable with a reason."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-015.01",
+      "requirement_ids": [
+        "REQ-015.01"
+      ],
+      "scenario": "calculate recall at K and reciprocal rank using the agreed evaluation contract",
+      "given": [
+        "a query has relevant IDs A and B and top results A,C"
+      ],
+      "when": "metrics are calculated at K=2",
+      "then": [
+        "recall is 0.5 and reciprocal rank is 1.0"
+      ]
+    },
+    {
+      "id": "AC-015.02",
+      "requirement_ids": [
+        "REQ-015.02"
+      ],
+      "scenario": "report it as unavailable with a reason",
+      "given": [
+        "a query has no defined relevance judgments"
+      ],
+      "when": "the metrics are displayed",
+      "then": [
+        "no numeric quality score is fabricated"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-010",
+    "ADR-002"
+  ],
+  "assumptions": [
+    "Prefer RAG Factory evaluation interfaces; any additional metrics require explicit methodology."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-015.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-015.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

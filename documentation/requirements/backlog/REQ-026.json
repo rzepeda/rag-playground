@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "id": "REQ-026",
+    "title": "Prepare strategy-specific inputs",
+    "description": "Make supported corpus inputs suitable for named indexing strategies without duplicating engine algorithms.",
+    "version": 1,
+    "status": "draft",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Make supported corpus inputs suitable for named indexing strategies without duplicating engine algorithms.",
+  "requirements": [
+    {
+      "id": "REQ-026.01",
+      "type": "event-driven",
+      "statement": "WHEN a selected mode requires a prepared payload, the system SHALL submit a validated payload produced by a supported RAG Factory preparation interface or an explicitly prepared fixture."
+    },
+    {
+      "id": "REQ-026.02",
+      "type": "unwanted",
+      "statement": "IF required preparation capability or fixture is absent, THEN the system SHALL report the mode as not ready."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-026.01",
+      "requirement_ids": [
+        "REQ-026.01"
+      ],
+      "scenario": "submit a validated payload produced by a supported RAG Factory preparation interface or an explicitly prepared fixture",
+      "given": [
+        "a strategy requires hierarchy or graph edges"
+      ],
+      "when": "the user requests indexing",
+      "then": [
+        "only a valid supported payload is submitted"
+      ]
+    },
+    {
+      "id": "AC-026.02",
+      "requirement_ids": [
+        "REQ-026.02"
+      ],
+      "scenario": "report the mode as not ready",
+      "given": [
+        "raw source text is available but required explicit edges are not"
+      ],
+      "when": "knowledge graph indexing is selected",
+      "then": [
+        "the missing preparation is reported rather than inventing edges"
+      ]
+    }
+  ],
+  "dependencies": [
+    "ADR-002",
+    "ADR-020",
+    "REQ-004"
+  ],
+  "open_questions": [
+    "Resolve input preparation ownership and public interface for contextual, hierarchical, knowledge graph and late chunking inputs."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-026.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-026.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "id": "REQ-021",
+    "title": "Recover or report interrupted jobs",
+    "description": "Keep durable job state and prevent unsafe success or retries.",
+    "version": 1,
+    "status": "draft",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Keep durable job state and prevent unsafe success or retries.",
+  "requirements": [
+    {
+      "id": "REQ-021.01",
+      "type": "event-driven",
+      "statement": "WHEN execution ownership is lost due to process or container failure, the system SHALL identify the affected job as interrupted after recovery detection."
+    },
+    {
+      "id": "REQ-021.02",
+      "type": "unwanted",
+      "statement": "IF an interrupted index has unverified partial writes, THEN the system SHALL prevent its use as a verified ready artifact."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-021.01",
+      "requirement_ids": [
+        "REQ-021.01"
+      ],
+      "scenario": "identify the affected job as interrupted after recovery detection",
+      "given": [
+        "an indexing job is running"
+      ],
+      "when": "its worker is terminated and the application recovers",
+      "then": [
+        "the persisted job is marked interrupted rather than completed"
+      ]
+    },
+    {
+      "id": "AC-021.02",
+      "requirement_ids": [
+        "REQ-021.02"
+      ],
+      "scenario": "prevent its use as a verified ready artifact",
+      "given": [
+        "a failed write leaves a partial index"
+      ],
+      "when": "the user requests retrieval using it",
+      "then": [
+        "the index is not offered as ready"
+      ]
+    }
+  ],
+  "dependencies": [
+    "ADR-014",
+    "ADR-025"
+  ],
+  "open_questions": [
+    "Choose durable ownership detection and safe retry/quarantine semantics."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-021.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-021.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "metadata": {
+    "id": "REQ-023",
+    "title": "Run full live-service verification on the server",
+    "description": "Provide a Genaiflow-style operator command for real services and RAG strategies.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Provide a Genaiflow-style operator command for real services and RAG strategies.",
+  "requirements": [
+    {
+      "id": "REQ-023.01",
+      "type": "event-driven",
+      "statement": "WHEN an operator invokes the full live-service suite in the deployed application, the system SHALL execute real configured service probes and independent indexing, retrieval and end-to-end verification cases with dedicated fixtures."
+    },
+    {
+      "id": "REQ-023.02",
+      "type": "unwanted",
+      "statement": "IF an independent case fails or times out, THEN the system SHALL record the failure and continue remaining independent cases."
+    },
+    {
+      "id": "REQ-023.03",
+      "type": "unwanted",
+      "statement": "IF a supported or configured mandatory capability has no test case or cannot run, THEN the system SHALL report the coverage gap and not qualify the suite as passing."
+    },
+    {
+      "id": "REQ-023.04",
+      "type": "event-driven",
+      "statement": "WHEN a verification run finishes, the system SHALL persist a unique machine-readable report and logs containing outcomes, durations, version and configuration provenance without secrets."
+    },
+    {
+      "id": "REQ-023.05",
+      "type": "ubiquitous",
+      "statement": "The system SHALL prevent live-service verification from mutating production corpus or index resources."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-023.01",
+      "requirement_ids": [
+        "REQ-023.01"
+      ],
+      "scenario": "execute real configured service probes and independent indexing, retrieval and end-to-end verification cases with dedicated fixtures",
+      "given": [
+        "a test profile and real participating services are available"
+      ],
+      "when": "the operator invokes the full suite",
+      "then": [
+        "every applicable mandatory case is executed without mocks or provider substitution"
+      ]
+    },
+    {
+      "id": "AC-023.02",
+      "requirement_ids": [
+        "REQ-023.02"
+      ],
+      "scenario": "record the failure and continue remaining independent cases",
+      "given": [
+        "a suite includes a failing case and a subsequent independent case"
+      ],
+      "when": "the command runs",
+      "then": [
+        "both outcomes are recorded and the exit status indicates failure"
+      ]
+    },
+    {
+      "id": "AC-023.03",
+      "requirement_ids": [
+        "REQ-023.03"
+      ],
+      "scenario": "report the coverage gap and not qualify the suite as passing",
+      "given": [
+        "a mandatory case is absent or skipped"
+      ],
+      "when": "the full suite finishes",
+      "then": [
+        "the report identifies incomplete coverage and returns a non-success outcome"
+      ]
+    },
+    {
+      "id": "AC-023.04",
+      "requirement_ids": [
+        "REQ-023.04"
+      ],
+      "scenario": "persist a unique machine-readable report and logs containing outcomes, durations, version and configuration provenance without secrets",
+      "given": [
+        "a suite runs with test resources"
+      ],
+      "when": "the operator inspects the persistent output",
+      "then": [
+        "per-case outcomes, logs and release identity are available"
+      ]
+    },
+    {
+      "id": "AC-023.05",
+      "requirement_ids": [
+        "REQ-023.05"
+      ],
+      "scenario": "prevent live-service verification from mutating production corpus or index resources",
+      "given": [
+        "a test profile points to a production index"
+      ],
+      "when": "the operator invokes verification",
+      "then": [
+        "the unsafe operation is rejected before writes"
+      ]
+    }
+  ],
+  "dependencies": [
+    "ADR-023",
+    "ADR-022",
+    "REQ-022"
+  ],
+  "assumptions": [
+    "Proposed command: python -m scripts.live_tests, packaged in deployed image and invoked through docker exec; inventory, case selection, profile, timeout and output options to be refined. Default sequential execution; 0 success, 1 failed/timeout/incomplete mandatory coverage, 2 invalid invocation/configuration."
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-023.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-023.02",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-023.03",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-023.04",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-023.05",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

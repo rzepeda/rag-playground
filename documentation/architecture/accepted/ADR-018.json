@@ -1,0 +1,14 @@
+{
+  "id": "ADR-018",
+  "title": "Isolated development and production environments",
+  "description": "Maintain separate development and production deployments, configuration, credentials and application/RAG data resources.",
+  "rationale": "Development experiments must not contaminate production or overwrite its state.",
+  "status": "accepted",
+  "constraints": [
+    "Separate images, containers, host routes and persistent namespaces; shared physical services only where isolation is enforceable."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-app-starter",
+    "https://github.com/rzepeda/server-manager"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ADR-006",
+  "title": "Server Manager deployment",
+  "description": "Deploy using the existing Server Manager, its deploy.yml contract, Caddy routing, GHCR and container lifecycle.",
+  "rationale": "Reuse the existing homeserver deployment infrastructure.",
+  "status": "accepted",
+  "constraints": [
+    "Do not introduce a second standalone deployment manager; use host-managed volumes and secrets."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-manager"
+  ]
+}

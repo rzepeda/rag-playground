@@ -1,0 +1,13 @@
+{
+  "id": "ADR-003",
+  "title": "Native web frontend",
+  "description": "Use plain HTML, CSS and native JavaScript ES modules without React or TypeScript.",
+  "rationale": "The user prefers a lightweight frontend without framework or build complexity.",
+  "status": "accepted",
+  "constraints": [
+    "No required frontend compilation or Node.js production runtime."
+  ],
+  "references": [
+    "https://github.com/rzepeda/matma-js"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "id": "REQ-012",
+    "title": "Compare retrieval modes",
+    "description": "Compare independent strategy runs with controlled inputs.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Compare independent strategy runs with controlled inputs.",
+  "requirements": [
+    {
+      "id": "REQ-012.01",
+      "type": "event-driven",
+      "statement": "WHEN the user compares selected retrieval modes, the system SHALL execute them with the same query, corpus revision and requested result limit where compatible."
+    },
+    {
+      "id": "REQ-012.02",
+      "type": "unwanted",
+      "statement": "IF a comparison input differs materially or one strategy fails, THEN the system SHALL identify the difference or failure in the comparison."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-012.01",
+      "requirement_ids": [
+        "REQ-012.01"
+      ],
+      "scenario": "execute them with the same query, corpus revision and requested result limit where compatible",
+      "given": [
+        "two compatible strategies are selected"
+      ],
+      "when": "the comparison runs",
+      "then": [
+        "separate ordered results and durations are available for both"
+      ]
+    },
+    {
+      "id": "AC-012.02",
+      "requirement_ids": [
+        "REQ-012.02"
+      ],
+      "scenario": "identify the difference or failure in the comparison",
+      "given": [
+        "one strategy errors"
+      ],
+      "when": "the comparison is displayed",
+      "then": [
+        "the error is distinct from a successful empty result"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-010",
+    "REQ-011",
+    "REQ-016"
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-012.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-012.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

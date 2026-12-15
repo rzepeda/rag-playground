@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "id": "REQ-005",
+    "title": "Select indexing modes",
+    "description": "Choose independent named indexing modes.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Choose independent named indexing modes.",
+  "requirements": [
+    {
+      "id": "REQ-005.01",
+      "type": "event-driven",
+      "statement": "WHEN a corpus is selected, the system SHALL allow selection of one or more ready indexing modes."
+    },
+    {
+      "id": "REQ-005.02",
+      "type": "unwanted",
+      "statement": "IF an unavailable indexing mode is selected through a stale or crafted request, THEN the system SHALL reject that mode with a reason."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-005.01",
+      "requirement_ids": [
+        "REQ-005.01"
+      ],
+      "scenario": "allow selection of one or more ready indexing modes",
+      "given": [
+        "a corpus and two ready modes exist"
+      ],
+      "when": "the user selects both modes",
+      "then": [
+        "both names are included in the indexing request"
+      ]
+    },
+    {
+      "id": "AC-005.02",
+      "requirement_ids": [
+        "REQ-005.02"
+      ],
+      "scenario": "reject that mode with a reason",
+      "given": [
+        "a mode is unavailable"
+      ],
+      "when": "an indexing request names it",
+      "then": [
+        "the request is rejected before that mode writes data"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-003",
+    "REQ-004",
+    "ADR-013"
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-005.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-005.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

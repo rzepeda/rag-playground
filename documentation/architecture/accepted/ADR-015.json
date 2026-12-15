@@ -1,0 +1,14 @@
+{
+  "id": "ADR-015",
+  "title": "External runtime configuration and secrets",
+  "description": "Keep deployment-specific configuration and credentials external to source and images using Server Manager conventions.",
+  "rationale": "Avoid credential exposure and make environments independently configurable.",
+  "status": "accepted",
+  "constraints": [
+    "Use /server/secrets/<app-folder>.env and host-managed mounts; never expose secret values in client or reports."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-manager",
+    "https://github.com/rzepeda/server-app-starter"
+  ]
+}

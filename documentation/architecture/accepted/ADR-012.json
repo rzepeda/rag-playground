@@ -1,0 +1,13 @@
+{
+  "id": "ADR-012",
+  "title": "Monkey Skills requirements and ADR management",
+  "description": "Maintain canonical JSON requirements and ADRs with indexes, lifecycle directories and upstream templates.",
+  "rationale": "Preserve clear requirements and decision traceability for implementation agents.",
+  "status": "accepted",
+  "constraints": [
+    "EARS requirements, Gherkin acceptance criteria, Markdown indexes; only authorized decisions are accepted; implementation and acceptance evidence remain separate."
+  ],
+  "references": [
+    "https://github.com/rzepeda/monkey_skills"
+  ]
+}

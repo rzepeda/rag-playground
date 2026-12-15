@@ -1,0 +1,10 @@
+{
+  "id": "ADR-003ALT002",
+  "title": "TypeScript frontend",
+  "description": "Use TypeScript for browser application source.",
+  "rationale": "The user explicitly prefers plain JavaScript.",
+  "status": "rejected",
+  "related": [
+    "ADR-003"
+  ]
+}

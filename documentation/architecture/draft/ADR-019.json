@@ -1,0 +1,14 @@
+{
+  "id": "ADR-019",
+  "title": "Version-pinned unified Python integration",
+  "description": "Proposed: install a pinned RAG Factory Python dependency and integrate its unified pipeline via a narrow application adapter.",
+  "rationale": "Current source exposes named indexing/retrieval, artifact bundles and observer events; CLI entry points are placeholders.",
+  "status": "draft",
+  "constraints": [
+    "Verify executable installed revision, public capability discovery, dependency packaging, adapter lifecycle and live providers; avoid assuming declarations are operational."
+  ],
+  "references": [
+    "https://github.com/rzepeda/rag-factory/blob/dev/src/rag_factory/factory/unified.py",
+    "https://github.com/rzepeda/rag-factory/blob/dev/src/rag_factory/factory/unified_config.py"
+  ]
+}

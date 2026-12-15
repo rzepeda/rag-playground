@@ -1,0 +1,14 @@
+{
+  "id": "ADR-008",
+  "title": "Cloudflare Tunnel and Google authentication",
+  "description": "Expose the website via the existing Cloudflare Tunnel and Caddy path, with Google sign-in required.",
+  "rationale": "Provide remote access without exposing application ports directly to the Internet.",
+  "status": "accepted",
+  "constraints": [
+    "Protect UI and API routes; do not expose a bypass route."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-manager",
+    "https://github.com/rzepeda/server-app-starter"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ADR-016",
+  "title": "Application execution history persistence",
+  "description": "Persist application-owned job, retrieval, comparison and evaluation records beyond container replacement.",
+  "rationale": "Retain provenance and compare experiments over time.",
+  "status": "accepted",
+  "constraints": [
+    "Do not access RAG-owned persistence directly; physical persistence technology remains ADR-026."
+  ],
+  "references": [
+    "https://github.com/rzepeda/rag-factory",
+    "https://github.com/rzepeda/server-manager"
+  ]
+}

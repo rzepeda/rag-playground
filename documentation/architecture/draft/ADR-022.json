@@ -1,0 +1,14 @@
+{
+  "id": "ADR-022",
+  "title": "Regression resource isolation",
+  "description": "Proposed: use dedicated test datasets, credentials and storage namespaces, sharing real AI services only when safe.",
+  "rationale": "Live regression may write indexes and consume shared GPU capacity.",
+  "status": "draft",
+  "constraints": [
+    "Resolve resource provisioning, cleanup, concurrency and safeguards; never write production indexes."
+  ],
+  "references": [
+    "https://github.com/rzepeda/matma-py",
+    "https://github.com/rzepeda/Genaiflow/blob/master/docs/testing/LIVE_NODE_TESTS.md"
+  ]
+}

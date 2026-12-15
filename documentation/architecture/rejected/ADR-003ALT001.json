@@ -1,0 +1,10 @@
+{
+  "id": "ADR-003ALT001",
+  "title": "React frontend",
+  "description": "Use React as the browser application framework.",
+  "rationale": "The user explicitly prefers native HTML, CSS and JavaScript over React.",
+  "status": "rejected",
+  "related": [
+    "ADR-003"
+  ]
+}

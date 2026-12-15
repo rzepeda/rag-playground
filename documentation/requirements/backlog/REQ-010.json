@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "id": "REQ-010",
+    "title": "Execute retrieval queries",
+    "description": "Execute named retrieval modes without forced indexing or answer generation.",
+    "version": 1,
+    "status": "ready",
+    "priority": null,
+    "created_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T15:25:00-03:00",
+    "implemented_at": null
+  },
+  "objective": "Execute named retrieval modes without forced indexing or answer generation.",
+  "requirements": [
+    {
+      "id": "REQ-010.01",
+      "type": "event-driven",
+      "statement": "WHEN the user submits a valid query and selected modes, the system SHALL invoke each selected RAG Factory retrieval strategy against compatible existing artifacts."
+    },
+    {
+      "id": "REQ-010.02",
+      "type": "ubiquitous",
+      "statement": "The system SHALL support raw retrieval without answer generation."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-010.01",
+      "requirement_ids": [
+        "REQ-010.01"
+      ],
+      "scenario": "invoke each selected RAG Factory retrieval strategy against compatible existing artifacts",
+      "given": [
+        "two selected strategies have compatible persisted indexes"
+      ],
+      "when": "the query is submitted",
+      "then": [
+        "each strategy has its own returned result or explicit failure"
+      ]
+    },
+    {
+      "id": "AC-010.02",
+      "requirement_ids": [
+        "REQ-010.02"
+      ],
+      "scenario": "support raw retrieval without answer generation",
+      "given": [
+        "a compatible index exists"
+      ],
+      "when": "a retrieval query is executed without generation",
+      "then": [
+        "retrieval results are returned without an answer-generation step"
+      ]
+    }
+  ],
+  "dependencies": [
+    "REQ-009",
+    "REQ-013",
+    "ADR-013",
+    "ADR-019"
+  ],
+  "implementation": {},
+  "verification": {
+    "results": [
+      {
+        "acceptance_criteria_id": "AC-010.01",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-010.02",
+        "status": "pending",
+        "evidence": []
+      }
+    ],
+    "human_approval": {
+      "status": "pending",
+      "date": null
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ADR-014",
+  "title": "Persistent job execution lifecycle",
+  "description": "Persist job state and outcomes independently of browser sessions and application process restarts.",
+  "rationale": "Long-running indexing and evaluation cannot depend on HTTP request lifetime.",
+  "status": "accepted",
+  "constraints": [
+    "Never mark interrupted execution successful; resumability and retry mechanism require explicit design. See ADR-025."
+  ],
+  "references": [
+    "https://github.com/rzepeda/server-manager"
+  ]
+}
