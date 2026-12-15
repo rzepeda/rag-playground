@@ -1,11 +1,13 @@
 {
   "id": "ADR-021",
-  "title": "Service Controller as the service source",
-  "description": "Use Service Controller as the sole source of external services without hosting providers in Playground.",
+  "title": "Service Controller models and deployment storage",
+  "description": "Use Service Controller defaults with per-experiment model overrides and deployment-configured storage.",
   "rationale": "Service Controller manages providers. Playground records experiment settings and RAG Factory owns indexing and retrieval.",
   "status": "draft",
   "constraints": [
-    "Keep credentials server-side. Only controller-provided services are eligible. Model selection remains open."
+    "Keep credentials server-side. Playground hosts no provider services.",
+    "Resolve databases and all other storage from deployment configuration. RAG Factory retains ownership of index access.",
+    "Use Service Controller defaults unless a compatible model is explicitly selected for an experiment. Leave controller defaults unchanged."
   ],
   "references": [
     "https://github.com/rzepeda/rag-factory",

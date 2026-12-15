@@ -1,21 +1,21 @@
 {
   "metadata": {
     "id": "REQ-025",
-    "title": "Use services provided by Service Controller",
-    "description": "Use Service Controller as the sole source of external services without hosting providers in Playground.",
-    "version": 2,
-    "status": "draft",
+    "title": "Configure services, models and storage",
+    "description": "Use Service Controller defaults with per-experiment model overrides and deployment-configured storage.",
+    "version": 3,
+    "status": "ready",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T16:17:46-03:00",
+    "updated_at": "2026-12-15T16:21:08-03:00",
     "implemented_at": null
   },
-  "objective": "Use Service Controller as the sole source of external services without hosting providers in Playground.",
+  "objective": "Use Service Controller defaults with per-experiment model overrides and deployment-configured storage.",
   "requirements": [
     {
       "id": "REQ-025.01",
       "type": "event-driven",
-      "statement": "WHEN resolving a strategy’s service dependencies, the system SHALL use only services made available to Playground through Service Controller."
+      "statement": "WHEN resolving non-storage service dependencies, the system SHALL use only services provided through Service Controller."
     },
     {
       "id": "REQ-025.02",
@@ -25,7 +25,22 @@
     {
       "id": "REQ-025.03",
       "type": "ubiquitous",
-      "statement": "The system SHALL delegate provider execution to Service Controller without hosting, starting or falling back to local provider services."
+      "statement": "The system SHALL delegate non-storage service calls to Service Controller without hosting or starting local provider services."
+    },
+    {
+      "id": "REQ-025.04",
+      "type": "ubiquitous",
+      "statement": "The system SHALL use databases and other storage configured at deployment time independently of the Service Controller catalog."
+    },
+    {
+      "id": "REQ-025.05",
+      "type": "event-driven",
+      "statement": "WHEN an experiment starts without a model override, the system SHALL use the Service Controller default for the requested capability."
+    },
+    {
+      "id": "REQ-025.06",
+      "type": "event-driven",
+      "statement": "WHEN a user explicitly selects a compatible Service Controller model, the system SHALL request that model only for the selected experiment and capability."
     }
   ],
   "acceptance_criteria": [
@@ -38,7 +53,7 @@
       "given": [
         "Service Controller exposes one compatible provider and a second provider exists outside the controller"
       ],
-      "when": "Playground resolves a strategy dependency",
+      "when": "Playground resolves an embedding service dependency",
       "then": [
         "only the controller-provided service is eligible"
       ]
@@ -64,11 +79,53 @@
       ],
       "scenario": "No local fallback",
       "given": [
-        "a required service is unavailable through Service Controller"
+        "a required inference service is unavailable through Service Controller"
       ],
       "when": "the user checks a dependent strategy",
       "then": [
         "the strategy is not marked ready and Playground neither starts a provider nor contacts one directly"
+      ]
+    },
+    {
+      "id": "AC-025.04",
+      "requirement_ids": [
+        "REQ-025.04"
+      ],
+      "scenario": "Resolve deployment storage",
+      "given": [
+        "a deployment supplies an index store absent from the service catalog"
+      ],
+      "when": "the strategy requires that store",
+      "then": [
+        "the deployed store satisfies the storage dependency without a controller entry or experiment-level storage override"
+      ]
+    },
+    {
+      "id": "AC-025.05",
+      "requirement_ids": [
+        "REQ-025.05"
+      ],
+      "scenario": "Use the controller default",
+      "given": [
+        "the user has selected no model"
+      ],
+      "when": "the experiment starts",
+      "then": [
+        "the request delegates model selection to Service Controller"
+      ]
+    },
+    {
+      "id": "AC-025.06",
+      "requirement_ids": [
+        "REQ-025.06"
+      ],
+      "scenario": "Isolate an experiment override",
+      "given": [
+        "two experiments use the same service"
+      ],
+      "when": "the user overrides the model only for the first experiment",
+      "then": [
+        "only the first requests the selected model and the second continues to use the controller default"
       ]
     }
   ],
@@ -76,9 +133,7 @@
     "ADR-021",
     "ADR-015"
   ],
-  "open_questions": [
-    "Should users select compatible controller-provided models per experiment or use controller defaults?"
-  ],
+  "open_questions": [],
   "implementation": {},
   "verification": {
     "results": [
@@ -94,6 +149,21 @@
       },
       {
         "acceptance_criteria_id": "AC-025.03",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-025.04",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-025.05",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-025.06",
         "status": "pending",
         "evidence": []
       }
