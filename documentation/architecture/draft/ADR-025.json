@@ -9,7 +9,9 @@
     "Honor capability-dependent cancellation and report only observed progress.",
     "FastAPI persists pending jobs in the application database. The worker periodically polls that database for pending jobs. Interrupted executions are excluded from polling.",
     "Use startup recovery with a single active worker per deployment. After securing exclusive ownership and before polling, mark all previously running jobs in that deployment as interrupted. Preserve pending jobs and completed outcomes. A worker that cannot establish exclusivity must not modify job state or process jobs.",
-    "Open decisions include the exclusive worker lock mechanism and process supervision."
+    "Acquire an exclusive session-level database advisory lock on a dedicated connection before startup recovery. All workers serving the same deployment queue use the same lock key. Hold it for the active worker lifetime. The application database must support this mechanism.",
+    "If lock ownership is lost or uncertain, stop processing jobs and prevent stale results from being published. A new session must acquire the lock and perform startup recovery before processing jobs.",
+    "Process supervision remains open."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",
