@@ -3,7 +3,7 @@
   "title": "Service Controller models and deployment storage",
   "description": "Use Service Controller defaults with per-experiment model overrides and deployment-configured storage.",
   "rationale": "Service Controller manages providers. Playground records experiment settings and RAG Factory owns indexing and retrieval.",
-  "status": "draft",
+  "status": "accepted",
   "constraints": [
     "Keep credentials server-side. Playground hosts no provider services.",
     "Resolve databases and all other storage from deployment configuration. RAG Factory retains ownership of index access.",
