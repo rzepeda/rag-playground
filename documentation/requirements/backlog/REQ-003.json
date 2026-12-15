@@ -3,14 +3,14 @@
     "id": "REQ-003",
     "title": "Discover available RAG capabilities",
     "description": "Present available modes and readiness without hardcoded claims.",
-    "version": 2,
+    "version": 3,
     "status": "draft",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:39:12-03:00",
+    "updated_at": "2026-12-15T16:17:46-03:00",
     "implemented_at": null
   },
-  "objective": "List every strategy the available services can support, independently for indexing and retrieval, and distinguish service compatibility from execution readiness.",
+  "objective": "List every strategy supported by services available through Service Controller, independently for indexing and retrieval, and distinguish service compatibility from execution readiness.",
   "requirements": [
     {
       "id": "REQ-003.01",
@@ -25,7 +25,7 @@
     {
       "id": "REQ-003.03",
       "type": "event-driven",
-      "statement": "WHEN a configuration is selected, the system SHALL list every engine-supported strategy stage whose declared service requirements can be satisfied by compatible configured services, including strategies without a saved instance."
+      "statement": "WHEN a configuration is selected, the system SHALL list every engine-supported strategy stage whose declared service requirements can be satisfied by compatible services exposed through Service Controller, including strategies without a saved instance."
     },
     {
       "id": "REQ-003.04",

@@ -1,26 +1,31 @@
 {
   "metadata": {
     "id": "REQ-025",
-    "title": "Select named configuration profiles",
-    "description": "Use versioned named RAG Factory profiles for reproducible runs.",
-    "version": 1,
+    "title": "Use services provided by Service Controller",
+    "description": "Use Service Controller as the sole source of external services without hosting providers in Playground.",
+    "version": 2,
     "status": "draft",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T16:17:46-03:00",
     "implemented_at": null
   },
-  "objective": "Use versioned named RAG Factory profiles for reproducible runs.",
+  "objective": "Use Service Controller as the sole source of external services without hosting providers in Playground.",
   "requirements": [
     {
       "id": "REQ-025.01",
       "type": "event-driven",
-      "statement": "WHEN the user selects an available named profile, the system SHALL associate the selected configuration revision with subsequent execution."
+      "statement": "WHEN resolving a strategy’s service dependencies, the system SHALL use only services made available to Playground through Service Controller."
     },
     {
       "id": "REQ-025.02",
       "type": "ubiquitous",
       "statement": "The system SHALL keep provider credentials outside browser-visible configuration."
+    },
+    {
+      "id": "REQ-025.03",
+      "type": "ubiquitous",
+      "statement": "The system SHALL delegate provider execution to Service Controller without hosting, starting or falling back to local provider services."
     }
   ],
   "acceptance_criteria": [
@@ -29,13 +34,13 @@
       "requirement_ids": [
         "REQ-025.01"
       ],
-      "scenario": "associate the selected configuration revision with subsequent execution",
+      "scenario": "Restrict services to the controller catalog",
       "given": [
-        "two administrator-managed profiles are available"
+        "Service Controller exposes one compatible provider and a second provider exists outside the controller"
       ],
-      "when": "the user selects one and runs a query",
+      "when": "Playground resolves a strategy dependency",
       "then": [
-        "the execution records the selected profile and revision"
+        "only the controller-provided service is eligible"
       ]
     },
     {
@@ -45,11 +50,25 @@
       ],
       "scenario": "keep provider credentials outside browser-visible configuration",
       "given": [
-        "a profile contains secret references"
+        "the backend has credentials for Service Controller"
       ],
-      "when": "the user views its available modes",
+      "when": "the user views available strategies",
       "then": [
         "no credential values are returned"
+      ]
+    },
+    {
+      "id": "AC-025.03",
+      "requirement_ids": [
+        "REQ-025.03"
+      ],
+      "scenario": "No local fallback",
+      "given": [
+        "a required service is unavailable through Service Controller"
+      ],
+      "when": "the user checks a dependent strategy",
+      "then": [
+        "the strategy is not marked ready and Playground neither starts a provider nor contacts one directly"
       ]
     }
   ],
@@ -58,7 +77,7 @@
     "ADR-015"
   ],
   "open_questions": [
-    "Confirm support for multiple profiles in the initial release and configuration revision handling."
+    "Should users select compatible controller-provided models per experiment or use controller defaults?"
   ],
   "implementation": {},
   "verification": {
@@ -70,6 +89,11 @@
       },
       {
         "acceptance_criteria_id": "AC-025.02",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-025.03",
         "status": "pending",
         "evidence": []
       }

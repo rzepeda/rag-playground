@@ -1,13 +1,14 @@
 {
   "id": "ADR-021",
-  "title": "Named configuration profiles",
-  "description": "Proposed: support multiple externally managed, named, read-only RAG Factory configuration profiles, selected per execution.",
-  "rationale": "Experimentation requires reproducible provider, model, parameter and index combinations.",
+  "title": "Service Controller as the service source",
+  "description": "Use Service Controller as the sole source of external services without hosting providers in Playground.",
+  "rationale": "Service Controller manages providers. Playground records experiment settings and RAG Factory owns indexing and retrieval.",
   "status": "draft",
   "constraints": [
-    "Confirm initial profile scope and configuration revision mechanism; no browser YAML editor by default."
+    "Keep credentials server-side. Only controller-provided services are eligible. Model selection remains open."
   ],
   "references": [
-    "https://github.com/rzepeda/rag-factory"
+    "https://github.com/rzepeda/rag-factory",
+    "https://github.com/rzepeda/service-controller"
   ]
 }
