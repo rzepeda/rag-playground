@@ -28,3 +28,4 @@ Only accepted records are binding. Drafts and rejected alternatives are retained
 | [ADR-022](accepted/ADR-022.json) | Regression resource isolation | Reuse compatible isolated regression resources and reject overlapping runs. |
 | [ADR-023](accepted/ADR-023.json) | Server-side live-service verification command | Provide an operator-invoked command in the deployed application to run real configured service and strategy tests, following the Genaiflow live-test pattern. |
 | [ADR-024](accepted/ADR-024.json) | Origin identity verification | Validate Access tokens in cloudflared and restrict origin access to the verified tunnel path. |
+| [ADR-025](accepted/ADR-025.json) | Durable worker and recovery mechanism | Run FastAPI and a database-polling worker in one container. Restart both on failure and recover jobs under an advisory lock. |

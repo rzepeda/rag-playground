@@ -3,7 +3,7 @@
   "title": "Durable worker and recovery mechanism",
   "description": "Run an independent worker process alongside FastAPI in the same Docker container. The worker executes long-running indexing and evaluation jobs independently of HTTP requests and browser sessions.",
   "rationale": "Process separation keeps job execution outside the API process while preserving a single Server Manager deployment. Replacing the container can interrupt both processes.",
-  "status": "draft",
+  "status": "accepted",
   "constraints": [
     "Persist job state across container restarts. Mark interrupted executions as interrupted and allow only manual restart from scratch in a new execution. Keep incomplete indexes unavailable.",
     "Honor capability-dependent cancellation and report only observed progress.",
@@ -11,7 +11,8 @@
     "Use startup recovery with a single active worker per deployment. After securing exclusive ownership and before polling, mark all previously running jobs in that deployment as interrupted. Preserve pending jobs and completed outcomes. A worker that cannot establish exclusivity must not modify job state or process jobs.",
     "Acquire an exclusive session-level database advisory lock on a dedicated connection before startup recovery. All workers serving the same deployment queue use the same lock key. Hold it for the active worker lifetime. The application database must support this mechanism.",
     "If lock ownership is lost or uncertain, stop processing jobs and prevent stale results from being published. A new session must acquire the lock and perform startup recovery before processing jobs.",
-    "Process supervision remains open."
+    "The container entrypoint monitors both processes. If either exits unexpectedly, terminate the surviving process and exit the container with a nonzero status. Configure Docker to restart the container and launch both processes together. Forward intentional shutdown signals to both processes and handle planned stops cleanly.",
+    "Keep partial writes isolated by execution. Publish only verified complete artifacts from the current owner. Restarting the container never retries interrupted jobs automatically."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",

@@ -16,7 +16,7 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 | 6 | [REQ-016](backlog/REQ-016.json) | Record measurable operation durations and actual provider telemetry. | ready | ADR-016 |
 | 7 | [REQ-003](backlog/REQ-003.json) | Match Playground’s strategy dependency mapping to available services and storage. | ready | [ADR-019](../architecture/accepted/ADR-019.json) |
 | 8 | [REQ-005](backlog/REQ-005.json) | Choose independent named indexing modes. | ready | REQ-003, REQ-004, ADR-013 |
-| 9 | [REQ-021](backlog/REQ-021.json) | Mark interrupted jobs and let users restart from scratch. | ready | ADR-014, [ADR-025 (draft)](../architecture/draft/ADR-025.json) |
+| 9 | [REQ-021](backlog/REQ-021.json) | Mark interrupted jobs and let users restart from scratch. | ready | ADR-014, [ADR-025](../architecture/accepted/ADR-025.json) |
 | 10 | [REQ-006](backlog/REQ-006.json) | Submit source documents directly to RAG Factory for each selected indexing mode. | ready | REQ-005, REQ-021, ADR-013, [ADR-020](../architecture/accepted/ADR-020.json) |
 | 11 | [REQ-007](backlog/REQ-007.json) | Inspect durable indexing progress without fabricated percentages. | ready | REQ-006, ADR-014 |
 | 12 | [REQ-009](backlog/REQ-009.json) | Choose ready retrieval modes independently of indexing. | ready | REQ-003, ADR-013 |
@@ -29,7 +29,7 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 ## Decisions to unblock work
 
 - **REQ-003 / ADR-019** — Resolve services through Service Controller and databases and other storage from deployment configuration. Check Playground’s dependency mapping against the imported RAG Factory revision. Verify provider readiness, compatible artifacts and parameter bounds separately. Identify a text indexing path and two retrieval modes that can use the resulting artifacts. Treat missing evidence as unknown. If no such combination exists, report the gap before promising comparison.
-- **REQ-021 / ADR-025** — Users restart interrupted jobs from scratch. ADR-025 still needs to define ownership detection and isolation of partial writes.
+- **REQ-021 / ADR-025** — Users restart interrupted jobs from scratch. Verify that either process failing triggers a container restart. The worker must acquire the advisory lock before recovery and keep partial artifacts unavailable.
 - **REQ-006 / ADR-020** — Pass source documents directly to RAG Factory. Publish a distinct artifact per successful execution and mode. Preserve earlier indexes. Keep service-compatible modes visible but disabled until the engine can index text. Release can proceed with a subset of indexing modes. REQ-026 covers enabling additional modes independently as engine support becomes available.
 - **Deployment and persistence** — Verify tunnel enforcement and rejection of direct origin requests (ADR-024) before exposing routes. Resolve metadata storage (ADR-026) before implementing history. Apply ADR-022 isolation and single-run rules before live verification.
 
