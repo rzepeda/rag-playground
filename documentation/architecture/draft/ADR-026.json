@@ -10,7 +10,8 @@
     "Keep a persistent regression schema inside rag_playground_dev. Use dedicated regression credentials restricted to that schema and isolated regression storage under ADR-022. Preserve compatible test data between runs.",
     "Store uploaded corpus documents, artifact bundles and large experiment result files on persistent volumes mounted through deploy.yml. Keep their metadata and references in PostgreSQL so records remain linked to files after container replacement.",
     "Isolate development, production and regression file storage using distinct mount paths and access permissions.",
-    "Open decisions include migrations, retention and backups."
+    "Manage Playground schema changes with versioned SQL scripts kept in the repository. An operator applies the scripts manually in version order to each applicable database and schema. Do not use Alembic or run migrations automatically during deployment or container startup.",
+    "Retention and backups remain open."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",
