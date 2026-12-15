@@ -1,11 +1,13 @@
 {
   "id": "ADR-022",
   "title": "Regression resource isolation",
-  "description": "Proposed: use dedicated test datasets, credentials and storage namespaces, sharing real AI services only when safe.",
-  "rationale": "Live regression may write indexes and consume shared GPU capacity.",
+  "description": "Share database infrastructure while using persistent regression schemas, dedicated credentials, test datasets and separate storage namespaces across runs.",
+  "rationale": "Persistent regression resources avoid repeated provisioning. Scoped access protects development and production data while real AI services can be shared when safe.",
   "status": "draft",
   "constraints": [
-    "Resolve resource provisioning, cleanup, concurrency and safeguards; never write production indexes."
+    "Provision regression schemas and storage independently of individual test runs. Never wipe the database, reset regression schemas or clear entire storage namespaces during test setup or teardown.",
+    "Restrict regression credentials to regression resources. Never access production indexes.",
+    "Scope any cleanup to identifiable regression data. Decide retention and concurrency separately."
   ],
   "references": [
     "https://github.com/rzepeda/matma-py",
