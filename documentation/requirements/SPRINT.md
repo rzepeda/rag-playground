@@ -14,14 +14,14 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 | 4 | [REQ-004](backlog/REQ-004.json) | Register and select datasets without corpus exploration. | ready | ADR-015, ADR-016 |
 | 5 | [REQ-017](backlog/REQ-017.json) | Persist job and experiment provenance beyond container replacement. | ready | ADR-014, ADR-016, [ADR-026 (draft)](../architecture/draft/ADR-026.json) |
 | 6 | [REQ-016](backlog/REQ-016.json) | Record measurable operation durations and actual provider telemetry. | ready | ADR-016 |
-| 7 | [REQ-003](backlog/REQ-003.json) | Match Playground’s strategy dependency mapping to available services and storage. | ready | [ADR-019 (draft)](../architecture/draft/ADR-019.json) |
+| 7 | [REQ-003](backlog/REQ-003.json) | Match Playground’s strategy dependency mapping to available services and storage. | ready | [ADR-019](../architecture/accepted/ADR-019.json) |
 | 8 | [REQ-005](backlog/REQ-005.json) | Choose independent named indexing modes. | ready | REQ-003, REQ-004, ADR-013 |
 | 9 | [REQ-021](backlog/REQ-021.json) | Mark interrupted jobs and let users restart from scratch. | ready | ADR-014, [ADR-025 (draft)](../architecture/draft/ADR-025.json) |
 | 10 | [REQ-006](backlog/REQ-006.json) | Submit source documents directly to RAG Factory for each selected indexing mode. | ready | REQ-005, REQ-021, ADR-013, [ADR-020 (draft)](../architecture/draft/ADR-020.json) |
 | 11 | [REQ-007](backlog/REQ-007.json) | Inspect durable indexing progress without fabricated percentages. | ready | REQ-006, ADR-014 |
 | 12 | [REQ-009](backlog/REQ-009.json) | Choose ready retrieval modes independently of indexing. | ready | REQ-003, ADR-013 |
-| 13 | [REQ-013](backlog/REQ-013.json) | Accept bounded parameters supported by the selected strategy. | ready | [ADR-019 (draft)](../architecture/draft/ADR-019.json) |
-| 14 | [REQ-010](backlog/REQ-010.json) | Execute named retrieval modes without forced indexing or answer generation. | ready | REQ-009, REQ-013, ADR-013, [ADR-019 (draft)](../architecture/draft/ADR-019.json) |
+| 13 | [REQ-013](backlog/REQ-013.json) | Accept bounded parameters supported by the selected strategy. | ready | [ADR-019](../architecture/accepted/ADR-019.json) |
+| 14 | [REQ-010](backlog/REQ-010.json) | Execute named retrieval modes without forced indexing or answer generation. | ready | REQ-009, REQ-013, ADR-013, [ADR-019](../architecture/accepted/ADR-019.json) |
 | 15 | [REQ-011](backlog/REQ-011.json) | Expose actual returned hits and source references without inventing scores. | ready | REQ-010, ADR-002 |
 | 16 | [REQ-012](backlog/REQ-012.json) | Compare independent strategy runs with controlled inputs. | ready | REQ-010, REQ-011, REQ-016 |
 | 17 | [REQ-023](backlog/REQ-023.json) | Provide a Genaiflow-style operator command for real services and RAG strategies. | ready | ADR-023, [ADR-022 (draft)](../architecture/draft/ADR-022.json), REQ-022 |

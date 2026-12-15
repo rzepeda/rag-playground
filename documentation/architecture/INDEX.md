@@ -22,4 +22,5 @@ Only accepted records are binding. Drafts and rejected alternatives are retained
 | [ADR-016](accepted/ADR-016.json) | Application execution history persistence | Persist application-owned job, retrieval, comparison and evaluation records beyond container replacement. |
 | [ADR-017](accepted/ADR-017.json) | CI/CD verification and release gate | Require passing automated tests for the exact revision before building its Docker image and publishing it to GHCR. |
 | [ADR-018](accepted/ADR-018.json) | Isolated development and production environments | Maintain separate development and production deployments, configuration, credentials and application/RAG data resources. |
+| [ADR-019](accepted/ADR-019.json) | Version-pinned unified Python integration | Install RAG Factory as a Python dependency pinned to a full Git commit SHA and access its unified pipeline through a Playground adapter. |
 | [ADR-023](accepted/ADR-023.json) | Server-side live-service verification command | Provide an operator-invoked command in the deployed application to run real configured service and strategy tests, following the Genaiflow live-test pattern. |

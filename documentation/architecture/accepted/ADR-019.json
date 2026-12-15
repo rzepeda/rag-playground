@@ -1,10 +1,11 @@
 {
   "id": "ADR-019",
   "title": "Version-pinned unified Python integration",
-  "description": "Proposed: install a pinned RAG Factory Python dependency and integrate its unified pipeline via a narrow application adapter.",
-  "rationale": "Current source exposes named indexing/retrieval, artifact bundles and observer events; CLI entry points are placeholders.",
-  "status": "draft",
+  "description": "Install RAG Factory as a Python dependency pinned to a full Git commit SHA and access its unified pipeline through a Playground adapter.",
+  "rationale": "An explicit revision keeps builds reproducible and lets Playground verify strategy mappings before adopting engine changes.",
+  "status": "accepted",
   "constraints": [
+    "Use the pinned revision in development, CI and production builds for each Playground revision. Upgrades require an explicit change to the recorded SHA.",
     "Maintain the strategy-to-dependency mapping in Playground configuration. Check coverage and compatibility against the pinned Python package on each upgrade. A public discovery API is optional.",
     "Verify packaging, adapter lifecycle and live provider readiness independently of the mapping. Leave strategy algorithms in RAG Factory."
   ],
