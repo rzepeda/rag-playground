@@ -6,7 +6,7 @@ Canonical JSON records; ready means sufficiently specified, not implemented or h
 |---|---|---|---|---|
 | [REQ-001](backlog/REQ-001.json) | Authenticate with Google | Access the application using Google through Cloudflare Access. | Not set | ready |
 | [REQ-002](backlog/REQ-002.json) | Restrict application access | Allow only authorized identities to reach protected resources. | Not set | ready |
-| [REQ-003](backlog/REQ-003.json) | Discover available RAG capabilities | Present available modes and readiness without hardcoded claims. | Not set | draft |
+| [REQ-003](backlog/REQ-003.json) | Discover available RAG capabilities | Match Playground’s strategy dependency mapping to available services and storage. | Not set | ready |
 | [REQ-004](backlog/REQ-004.json) | Manage source corpora | Register and select datasets without corpus exploration. | Not set | ready |
 | [REQ-005](backlog/REQ-005.json) | Select indexing modes | Choose independent named indexing modes. | Not set | ready |
 | [REQ-006](backlog/REQ-006.json) | Execute indexing | Submit source documents directly to RAG Factory for each selected indexing mode. | Not set | ready |

@@ -5,7 +5,8 @@
   "rationale": "Current source exposes named indexing/retrieval, artifact bundles and observer events; CLI entry points are placeholders.",
   "status": "draft",
   "constraints": [
-    "Verify executable installed revision, public capability discovery, dependency packaging, adapter lifecycle and live providers; avoid assuming declarations are operational."
+    "Maintain the strategy-to-dependency mapping in Playground configuration. Check coverage and compatibility against the pinned Python package on each upgrade. A public discovery API is optional.",
+    "Verify packaging, adapter lifecycle and live provider readiness independently of the mapping. Leave strategy algorithms in RAG Factory."
   ],
   "references": [
     "https://github.com/rzepeda/rag-factory/blob/dev/src/rag_factory/factory/unified.py",
