@@ -3,11 +3,11 @@
     "id": "REQ-008",
     "title": "Incremental indexing",
     "description": "Default to incremental updates when supported and offer a clean rebuild for experiments.",
-    "version": 2,
+    "version": 3,
     "status": "draft",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:50:34-03:00",
+    "updated_at": "2026-12-15T15:54:00-03:00",
     "implemented_at": null
   },
   "objective": "Default to incremental updates when supported and offer a clean rebuild for experiments.",
@@ -20,12 +20,12 @@
     {
       "id": "REQ-008.02",
       "type": "unwanted",
-      "statement": "IF safe incremental updates are not supported, THEN the system SHALL identify the limitation without silently rebuilding or corrupting the index."
+      "statement": "IF the strategy supports only full indexing, THEN the system SHALL preselect Clean and rebuild and visibly explain that incremental indexing is unavailable before the user starts execution."
     },
     {
       "id": "REQ-008.03",
       "type": "event-driven",
-      "statement": "WHEN the user selects Clean and rebuild, the system SHALL request a full index of the selected corpus revision from RAG Factory in an empty target without reusing prior index data or deleting previously published artifacts."
+      "statement": "WHEN the user starts indexing with Clean and rebuild selected, the system SHALL request a full index of the selected corpus revision from RAG Factory in an empty target without reusing prior index data or deleting previously published artifacts."
     }
   ],
   "acceptance_criteria": [
@@ -49,13 +49,16 @@
       "requirement_ids": [
         "REQ-008.02"
       ],
-      "scenario": "identify the limitation without silently rebuilding or corrupting the index",
+      "scenario": "Preselect full indexing with a warning",
       "given": [
-        "the configured strategy cannot guarantee safe updates"
+        "the chosen strategy supports only full indexing"
       ],
-      "when": "the user requests an incremental operation",
+      "when": "the user opens the indexing options",
       "then": [
-        "the request is refused or explicitly identified as requiring rebuild"
+        "Clean and rebuild is selected automatically",
+        "a visible warning explains why incremental indexing is unavailable",
+        "no job starts until the user starts indexing",
+        "the user can start the full rebuild without a separate mode selection"
       ]
     },
     {
@@ -80,7 +83,6 @@
     "ADR-025"
   ],
   "open_questions": [
-    "When only a full rebuild is safe, should it be preselected with a visible explanation or require explicit selection?",
     "Verify engine/provider update, document removal and manifest publication semantics."
   ],
   "implementation": {},
