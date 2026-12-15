@@ -2,15 +2,15 @@
   "metadata": {
     "id": "REQ-019",
     "title": "Report service availability",
-    "description": "Show real provider health and distinguish unknown status.",
-    "version": 1,
-    "status": "draft",
+    "description": "Check services on configuration load and manual refresh, then update health from execution evidence.",
+    "version": 2,
+    "status": "ready",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:25:00-03:00",
+    "updated_at": "2026-12-15T16:04:25-03:00",
     "implemented_at": null
   },
-  "objective": "Show real provider health and distinguish unknown status.",
+  "objective": "Check services on configuration load and manual refresh, then update health from execution evidence.",
   "requirements": [
     {
       "id": "REQ-019.01",
@@ -20,7 +20,17 @@
     {
       "id": "REQ-019.02",
       "type": "unwanted",
-      "statement": "IF a provider has not been probed, THEN the system SHALL distinguish unknown health from successful verification."
+      "statement": "IF neither a supported check nor an actual execution provides sufficient evidence for a configured service, THEN the system SHALL report its health as unknown."
+    },
+    {
+      "id": "REQ-019.03",
+      "type": "event-driven",
+      "statement": "WHEN a configuration loads or the user refreshes service status, the system SHALL run supported lightweight, time-limited, non-mutating checks for its configured services."
+    },
+    {
+      "id": "REQ-019.04",
+      "type": "event-driven",
+      "statement": "WHEN an operation finishes, the system SHALL update health only for services whose availability is evidenced by that execution."
     }
   ],
   "acceptance_criteria": [
@@ -51,14 +61,40 @@
       "then": [
         "the provider is not shown as verified healthy"
       ]
+    },
+    {
+      "id": "AC-019.03",
+      "requirement_ids": [
+        "REQ-019.03"
+      ],
+      "scenario": "Check on load and refresh",
+      "given": [
+        "one provider supports a safe check and another has no safe check or execution evidence"
+      ],
+      "when": "the configuration loads and the user subsequently refreshes status",
+      "then": [
+        "the first provider is checked on both occasions and the second remains unknown without a test write"
+      ]
+    },
+    {
+      "id": "AC-019.04",
+      "requirement_ids": [
+        "REQ-019.04"
+      ],
+      "scenario": "Attribute health to individual services",
+      "given": [
+        "one service responds successfully, another reports unavailability and a third is unused"
+      ],
+      "when": "the operation fails because of the unavailable service",
+      "then": [
+        "the first is reported available, the second unavailable with a reason and the third retains its prior status"
+      ]
     }
   ],
   "dependencies": [
     "ADR-019"
   ],
-  "open_questions": [
-    "Verify supported preflight operations and whether probing can be non-mutating and bounded."
-  ],
+  "open_questions": [],
   "implementation": {},
   "verification": {
     "results": [
@@ -69,6 +105,16 @@
       },
       {
         "acceptance_criteria_id": "AC-019.02",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-019.03",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-019.04",
         "status": "pending",
         "evidence": []
       }
