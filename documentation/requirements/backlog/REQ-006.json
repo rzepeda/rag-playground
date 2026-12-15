@@ -3,11 +3,11 @@
     "id": "REQ-006",
     "title": "Execute indexing",
     "description": "Submit source documents directly to RAG Factory for each selected indexing mode.",
-    "version": 2,
-    "status": "draft",
+    "version": 3,
+    "status": "ready",
     "priority": null,
     "created_at": "2026-12-15T15:25:00-03:00",
-    "updated_at": "2026-12-15T15:44:02-03:00",
+    "updated_at": "2026-12-15T15:46:28-03:00",
     "implemented_at": null
   },
   "objective": "Submit source documents directly to RAG Factory for each selected indexing mode.",
@@ -36,6 +36,11 @@
       "id": "REQ-006.05",
       "type": "unwanted",
       "statement": "IF a mode lacks confirmed RAG Factory support for indexing source text, THEN the system SHALL disable execution of that mode and explain the missing engine capability."
+    },
+    {
+      "id": "REQ-006.06",
+      "type": "event-driven",
+      "statement": "WHEN RAG Factory confirms completion of an indexing mode, the system SHALL publish a separately identifiable artifact for that execution and mode, linked to the execution ID, corpus and revision, strategy, configuration and parameters excluding secrets, engine version and execution timestamp, preserving prior successful artifacts."
     }
   ],
   "acceptance_criteria": [
@@ -110,6 +115,23 @@
         "the mode remains discoverable with an explanation",
         "no job for that mode can be submitted and other ready modes remain available"
       ]
+    },
+    {
+      "id": "AC-006.06",
+      "requirement_ids": [
+        "REQ-006.06",
+        "REQ-006.03"
+      ],
+      "scenario": "Compare successive builds after a failed attempt",
+      "given": [
+        "a successful index for a corpus revision"
+      ],
+      "when": "the same strategy succeeds with different parameters and a third attempt fails after partial writes",
+      "then": [
+        "both successful artifacts remain independently selectable with distinct identities",
+        "each identifies its execution, corpus revision, strategy, non-secret configuration and parameters, engine version and timestamp",
+        "the failed attempt neither publishes an artifact nor changes either previous index"
+      ]
     }
   ],
   "dependencies": [
@@ -118,9 +140,7 @@
     "ADR-013",
     "ADR-020"
   ],
-  "open_questions": [
-    "Confirm how the engine isolates artifacts across modes and corpus revisions and signals complete publication."
-  ],
+  "open_questions": [],
   "implementation": {},
   "verification": {
     "results": [
@@ -146,6 +166,11 @@
       },
       {
         "acceptance_criteria_id": "AC-006.05",
+        "status": "pending",
+        "evidence": []
+      },
+      {
+        "acceptance_criteria_id": "AC-006.06",
         "status": "pending",
         "evidence": []
       }
