@@ -1,0 +1,21 @@
+version: 1
+name: rag-playground-dev
+image: ghcr.io/rzepeda/rag-playground:dev
+container_name: srv-rag-playground-dev
+container_port: 8000
+public:
+  enabled: false # Do not expose before origin isolation is verified.
+  subdomain: dev-rag-playground
+healthcheck:
+  path: /health
+database:
+  postgres: true
+  name: rag_playground_dev
+volumes:
+  - /server/data/rag-playground/dev:/data
+secrets:
+  required:
+    - DATABASE_URL
+    - PLAYGROUND_ORIGIN_KEY
+    - PLAYGROUND_PUBLIC_ORIGIN
+    - PLAYGROUND_WORKER_LOCK_KEY

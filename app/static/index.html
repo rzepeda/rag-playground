@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Playground</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>RAG Playground</h1><p>Versioned text corpora</p></header>
+    <p id="identity"></p>
+    <section aria-labelledby="register-title">
+      <h2 id="register-title">Register corpus</h2>
+      <form id="corpus-form">
+        <label>Name <input name="name" maxlength="120" required></label>
+        <label>UTF-8 text files <input name="files" type="file" accept=".txt,text/plain" multiple required></label>
+        <button>Register</button>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section aria-labelledby="corpora-title">
+      <h2 id="corpora-title">Available corpora</h2>
+      <label>Corpus revision <select id="corpora"><option value="">Choose a corpus</option></select></label>
+      <p id="selection"></p>
+    </section>
+    <p>Indexing and retrieval become available after the RAG Factory capability contract is verified.</p>
+  </main>
+</body>
+</html>
