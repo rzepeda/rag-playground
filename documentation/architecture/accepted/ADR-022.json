@@ -3,13 +3,14 @@
   "title": "Regression resource isolation",
   "description": "Share database infrastructure while using persistent regression schemas, dedicated credentials, test datasets and separate storage namespaces across runs.",
   "rationale": "Persistent regression resources avoid repeated provisioning. Scoped access protects development and production data while real AI services can be shared when safe.",
-  "status": "draft",
+  "status": "accepted",
   "constraints": [
     "Provision regression schemas and storage independently of individual test runs. Never wipe the database, reset regression schemas or clear entire storage namespaces during test setup or teardown.",
     "Restrict regression credentials to regression resources. Never access production indexes.",
     "Reuse existing regression datasets and indexes whenever compatible with the test case. Check the fixture revision, relevant strategy and model settings, and RAG Factory artifact compatibility before reuse. Preserve existing data when compatibility cannot be established.",
     "Reusing an index can satisfy a test prerequisite. Only report an indexing operation as verified when the test actually executes it.",
-    "Scope any cleanup to identifiable regression data. Concurrency remains open."
+    "Scope any cleanup to identifiable regression data.",
+    "Allow only one live regression run at a time. Before starting any test, atomically claim exclusive execution. Reject overlapping requests immediately with a message that another run is active. Never queue them. Release exclusivity when the run ends."
   ],
   "references": [
     "https://github.com/rzepeda/matma-py",

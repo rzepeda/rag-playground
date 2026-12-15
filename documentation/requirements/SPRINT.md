@@ -24,14 +24,14 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 | 14 | [REQ-010](backlog/REQ-010.json) | Execute named retrieval modes without forced indexing or answer generation. | ready | REQ-009, REQ-013, ADR-013, [ADR-019](../architecture/accepted/ADR-019.json) |
 | 15 | [REQ-011](backlog/REQ-011.json) | Expose actual returned hits and source references without inventing scores. | ready | REQ-010, ADR-002 |
 | 16 | [REQ-012](backlog/REQ-012.json) | Compare independent strategy runs with controlled inputs. | ready | REQ-010, REQ-011, REQ-016 |
-| 17 | [REQ-023](backlog/REQ-023.json) | Provide a Genaiflow-style operator command for real services and RAG strategies. | ready | ADR-023, [ADR-022 (draft)](../architecture/draft/ADR-022.json), REQ-022 |
+| 17 | [REQ-023](backlog/REQ-023.json) | Provide a Genaiflow-style operator command for real services and RAG strategies. | ready | ADR-023, [ADR-022](../architecture/accepted/ADR-022.json), REQ-022 |
 
 ## Decisions to unblock work
 
 - **REQ-003 / ADR-019** — Resolve services through Service Controller and databases and other storage from deployment configuration. Check Playground’s dependency mapping against the imported RAG Factory revision. Verify provider readiness, compatible artifacts and parameter bounds separately. Identify a text indexing path and two retrieval modes that can use the resulting artifacts. Treat missing evidence as unknown. If no such combination exists, report the gap before promising comparison.
 - **REQ-021 / ADR-025** — Users restart interrupted jobs from scratch. ADR-025 still needs to define ownership detection and isolation of partial writes.
 - **REQ-006 / ADR-020** — Pass source documents directly to RAG Factory. Publish a distinct artifact per successful execution and mode. Preserve earlier indexes. Keep service-compatible modes visible but disabled until the engine can index text. Release can proceed with a subset of indexing modes. REQ-026 covers enabling additional modes independently as engine support becomes available.
-- **Deployment and persistence** — Resolve origin enforcement (ADR-024) before exposing routes, metadata storage (ADR-026) before implementing history and regression isolation (ADR-022) before live verification. Draft proposals remain open.
+- **Deployment and persistence** — Resolve origin enforcement (ADR-024) before exposing routes and metadata storage (ADR-026) before implementing history. Apply ADR-022 isolation and single-run rules before live verification.
 
 ## MVP demonstration
 
