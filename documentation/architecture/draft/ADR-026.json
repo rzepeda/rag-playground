@@ -1,13 +1,14 @@
 {
   "id": "ADR-026",
   "title": "Application metadata storage technology",
-  "description": "Store Playground-owned metadata and the persistent job queue in a dedicated Playground database on the existing PostgreSQL infrastructure.",
+  "description": "Store Playground-owned metadata and persistent job queues in separate rag_playground_dev and rag_playground_prod databases on the existing PostgreSQL infrastructure.",
   "rationale": "Reuse existing PostgreSQL infrastructure and persist state outside the container.",
   "status": "draft",
   "constraints": [
     "Use deployment-provided database connections and credentials. Keep RAG Factory index access under engine ownership.",
-    "Isolate development and production as defined in ADR-018. Preserve dedicated regression schemas, credentials and storage namespaces under ADR-022.",
-    "Open decisions include environment mappings, storage for corpora and large artifacts, migrations, retention and backups."
+    "Use rag_playground_dev for development and rag_playground_prod for production with distinct credentials and permissions under ADR-018.",
+    "Keep a persistent regression schema inside rag_playground_dev. Use dedicated regression credentials restricted to that schema and isolated regression storage under ADR-022. Preserve compatible test data between runs.",
+    "Open decisions include storage for corpora and large artifacts, migrations, retention and backups."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",
