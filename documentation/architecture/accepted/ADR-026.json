@@ -3,7 +3,7 @@
   "title": "Application metadata storage technology",
   "description": "Store Playground-owned metadata and persistent job queues in separate rag_playground_dev and rag_playground_prod databases on the existing PostgreSQL infrastructure. Store file references in PostgreSQL and files on persistent Docker volumes.",
   "rationale": "Reuse existing PostgreSQL infrastructure and persist state outside the container.",
-  "status": "draft",
+  "status": "accepted",
   "constraints": [
     "Use deployment-provided database connections and credentials. Keep RAG Factory index access under engine ownership.",
     "Use rag_playground_dev for development and rag_playground_prod for production with distinct credentials and permissions under ADR-018.",
@@ -12,7 +12,7 @@
     "Isolate development, production and regression file storage using distinct mount paths and access permissions.",
     "Manage Playground schema changes with versioned SQL scripts kept in the repository. An operator applies the scripts manually in version order to each applicable database and schema. Do not use Alembic or run migrations automatically during deployment or container startup.",
     "Retain experiment history, results and generated indexes indefinitely until an authorized user explicitly deletes them. Do not expire them automatically.",
-    "Backup policy remains open."
+    "Server infrastructure owns backup scheduling, retention and restoration for PostgreSQL and persistent volumes. Coordinate recovery of metadata and referenced files. Playground provides no backup jobs or backup and restore scripts."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",

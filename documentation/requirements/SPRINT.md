@@ -4,7 +4,7 @@ An authorized user can register a text corpus, build an index and compare two co
 
 ## Work order
 
-Start with deployment isolation, sign-in, corpus registration and timing. Resolve the engine contract in parallel before committing to the demo modes. The order below respects requirement dependencies. Ready describes specification quality only. Resolve draft requirements and relevant draft decisions before implementing affected behavior.
+Start with deployment isolation, sign-in, corpus registration and timing. Resolve the engine contract in parallel before committing to the demo modes. The order below respects requirement dependencies. Ready describes specification quality only.
 
 | Step | Requirement | Outcome | Status | Depends on |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 | 2 | [REQ-001](backlog/REQ-001.json) | Access the application using Google through Cloudflare Access. | ready | ADR-008, ADR-009 |
 | 3 | [REQ-002](backlog/REQ-002.json) | Allow only authorized identities to reach protected resources. | ready | REQ-001, ADR-009, [ADR-024](../architecture/accepted/ADR-024.json) |
 | 4 | [REQ-004](backlog/REQ-004.json) | Register and select datasets without corpus exploration. | ready | ADR-015, ADR-016 |
-| 5 | [REQ-017](backlog/REQ-017.json) | Persist job and experiment provenance beyond container replacement. | ready | ADR-014, ADR-016, [ADR-026 (draft)](../architecture/draft/ADR-026.json) |
+| 5 | [REQ-017](backlog/REQ-017.json) | Persist job and experiment provenance beyond container replacement. | ready | ADR-014, ADR-016, [ADR-026](../architecture/accepted/ADR-026.json) |
 | 6 | [REQ-016](backlog/REQ-016.json) | Record measurable operation durations and actual provider telemetry. | ready | ADR-016 |
 | 7 | [REQ-003](backlog/REQ-003.json) | Match Playground’s strategy dependency mapping to available services and storage. | ready | [ADR-019](../architecture/accepted/ADR-019.json) |
 | 8 | [REQ-005](backlog/REQ-005.json) | Choose independent named indexing modes. | ready | REQ-003, REQ-004, ADR-013 |
@@ -26,12 +26,12 @@ Start with deployment isolation, sign-in, corpus registration and timing. Resolv
 | 16 | [REQ-012](backlog/REQ-012.json) | Compare independent strategy runs with controlled inputs. | ready | REQ-010, REQ-011, REQ-016 |
 | 17 | [REQ-023](backlog/REQ-023.json) | Provide a Genaiflow-style operator command for real services and RAG strategies. | ready | ADR-023, [ADR-022](../architecture/accepted/ADR-022.json), REQ-022 |
 
-## Decisions to unblock work
+## Implementation checks
 
 - **REQ-003 / ADR-019** — Resolve services through Service Controller and databases and other storage from deployment configuration. Check Playground’s dependency mapping against the imported RAG Factory revision. Verify provider readiness, compatible artifacts and parameter bounds separately. Identify a text indexing path and two retrieval modes that can use the resulting artifacts. Treat missing evidence as unknown. If no such combination exists, report the gap before promising comparison.
 - **REQ-021 / ADR-025** — Users restart interrupted jobs from scratch. Verify that either process failing triggers a container restart. The worker must acquire the advisory lock before recovery and keep partial artifacts unavailable.
 - **REQ-006 / ADR-020** — Pass source documents directly to RAG Factory. Publish a distinct artifact per successful execution and mode. Preserve earlier indexes. Keep service-compatible modes visible but disabled until the engine can index text. Release can proceed with a subset of indexing modes. REQ-026 covers enabling additional modes independently as engine support becomes available.
-- **Deployment and persistence** — Verify tunnel enforcement and rejection of direct origin requests (ADR-024) before exposing routes. Resolve metadata storage (ADR-026) before implementing history. Apply ADR-022 isolation and single-run rules before live verification.
+- **Deployment and persistence** — Verify tunnel enforcement and rejection of direct origin requests (ADR-024) before exposing routes. Verify that PostgreSQL records and files on persistent volumes remain linked after container replacement (ADR-026). Server infrastructure handles backups and restoration. Apply ADR-022 isolation and single-run rules before live verification.
 
 ## MVP demonstration
 
