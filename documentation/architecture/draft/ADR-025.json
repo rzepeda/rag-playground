@@ -8,7 +8,8 @@
     "Persist job state across container restarts. Mark interrupted executions as interrupted and allow only manual restart from scratch in a new execution. Keep incomplete indexes unavailable.",
     "Honor capability-dependent cancellation and report only observed progress.",
     "FastAPI persists pending jobs in the application database. The worker periodically polls that database for pending jobs. Interrupted executions are excluded from polling.",
-    "Open decisions include ownership detection, locking and process supervision."
+    "Use startup recovery with a single active worker per deployment. After securing exclusive ownership and before polling, mark all previously running jobs in that deployment as interrupted. Preserve pending jobs and completed outcomes. A worker that cannot establish exclusivity must not modify job state or process jobs.",
+    "Open decisions include the exclusive worker lock mechanism and process supervision."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",
