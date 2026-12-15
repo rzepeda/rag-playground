@@ -1,0 +1,12 @@
+schema_version: 1
+registrations:
+  app/main.py:
+    business:
+      - tests/business/test_corpus_registration.py
+    regression:
+      - tests/regression/test_corpus_roundtrip.py
+  app/storage.py:
+    business:
+      - tests/business/test_corpus_registration.py
+    regression:
+      - tests/regression/test_corpus_roundtrip.py

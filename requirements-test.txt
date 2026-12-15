@@ -1,3 +1,4 @@
 -r requirements.txt
 httpx==0.28.1
 pytest==9.0.2
+git+https://github.com/rzepeda/matma-py.git@a64dc61721e1a2b81194b626cfb6773e011f9722

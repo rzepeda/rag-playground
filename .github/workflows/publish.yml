@@ -1,4 +1,4 @@
-name: Verify then publish
+name: MATMA verification then publish
 on:
   push:
     branches: [dev, main]
@@ -8,6 +8,18 @@ permissions:
 jobs:
   verify-and-publish:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: playground
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: playground_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U playground -d playground_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,12 +28,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install test dependencies
-        run: python -m pip install -r requirements-test.txt
-      - name: Python tests
-        run: python -m pytest -q
-      - name: Native JavaScript tests
-        run: node --test tests-js/*.test.mjs
+      - run: python -m pip install -r requirements-test.txt
+      - run: npm install
+      - name: MATMA Python validate and index
+        run: |
+          matma-indexer validate -s app -t tests --check -o json
+          matma-indexer index -s app -t tests -o json
+          matma-indexer impact -s app -t tests -f app/main.py -l 2 -o json
+      - name: MATMA JavaScript validate and index
+        run: |
+          npx --no-install matma-indexer index -s app/static -t tests-js -o json
+          npx --no-install matma-indexer validate -s app/static -t tests-js --check -o json
+          npx --no-install matma-indexer impact -s app/static -t tests-js -f 'app/static/http.js#requestJSON' -l 2 -o json
+      - name: Python unit interaction business tests
+        run: python -m pytest -q tests/unit tests/interaction tests/business
+      - name: JavaScript unit and interaction tests
+        run: npx --no-install vitest run tests-js/unit tests-js/interaction
+      - name: Real isolated PostgreSQL regression
+        env:
+          DATABASE_URL: postgresql://playground:ci-only@127.0.0.1:5432/playground_ci
+          PLAYGROUND_CI_REGRESSION: '1'
+        run: |
+          python -c "import os,psycopg; c=psycopg.connect(os.environ['DATABASE_URL'],autocommit=True); c.execute(open('sql/001_initial.sql').read()); c.close()"
+          python -m pytest -q tests/regression
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
