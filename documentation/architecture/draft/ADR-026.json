@@ -11,7 +11,8 @@
     "Store uploaded corpus documents, artifact bundles and large experiment result files on persistent volumes mounted through deploy.yml. Keep their metadata and references in PostgreSQL so records remain linked to files after container replacement.",
     "Isolate development, production and regression file storage using distinct mount paths and access permissions.",
     "Manage Playground schema changes with versioned SQL scripts kept in the repository. An operator applies the scripts manually in version order to each applicable database and schema. Do not use Alembic or run migrations automatically during deployment or container startup.",
-    "Retention and backups remain open."
+    "Retain experiment history, results and generated indexes indefinitely until an authorized user explicitly deletes them. Do not expire them automatically.",
+    "Backup policy remains open."
   ],
   "references": [
     "https://github.com/rzepeda/server-manager",
