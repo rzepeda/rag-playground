@@ -7,7 +7,9 @@
   "constraints": [
     "Provision regression schemas and storage independently of individual test runs. Never wipe the database, reset regression schemas or clear entire storage namespaces during test setup or teardown.",
     "Restrict regression credentials to regression resources. Never access production indexes.",
-    "Scope any cleanup to identifiable regression data. Decide retention and concurrency separately."
+    "Reuse existing regression datasets and indexes whenever compatible with the test case. Check the fixture revision, relevant strategy and model settings, and RAG Factory artifact compatibility before reuse. Preserve existing data when compatibility cannot be established.",
+    "Reusing an index can satisfy a test prerequisite. Only report an indexing operation as verified when the test actually executes it.",
+    "Scope any cleanup to identifiable regression data. Concurrency remains open."
   ],
   "references": [
     "https://github.com/rzepeda/matma-py",
