@@ -11,7 +11,7 @@ Canonical JSON records; ready means sufficiently specified, not implemented or h
 | [REQ-005](backlog/REQ-005.json) | Select indexing modes | Choose independent named indexing modes. | Not set | ready |
 | [REQ-006](backlog/REQ-006.json) | Execute indexing | Submit source documents directly to RAG Factory for each selected indexing mode. | Not set | ready |
 | [REQ-007](backlog/REQ-007.json) | Monitor indexing progress | Inspect durable indexing progress without fabricated percentages. | Not set | ready |
-| [REQ-008](backlog/REQ-008.json) | Incremental indexing | Add documents while preserving valid existing data when supported. | Not set | draft |
+| [REQ-008](backlog/REQ-008.json) | Incremental indexing | Default to incremental updates when supported and offer a clean rebuild for experiments. | Not set | draft |
 | [REQ-009](backlog/REQ-009.json) | Select retrieval modes | Choose ready retrieval modes independently of indexing. | Not set | ready |
 | [REQ-010](backlog/REQ-010.json) | Execute retrieval queries | Execute named retrieval modes without forced indexing or answer generation. | Not set | ready |
 | [REQ-011](backlog/REQ-011.json) | Display retrieval results and provenance | Expose actual returned hits and source references without inventing scores. | Not set | ready |
