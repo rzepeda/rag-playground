@@ -21,7 +21,7 @@ Canonical JSON records; ready means sufficiently specified, not implemented or h
 | [REQ-015](backlog/REQ-015.json) | Calculate evaluation metrics | Measure retrieval quality independently of generation and software tests. | Not set | ready |
 | [REQ-016](backlog/REQ-016.json) | Record performance measurements | Record measurable operation durations and actual provider telemetry. | Not set | ready |
 | [REQ-017](backlog/REQ-017.json) | Maintain execution history | Persist job and experiment provenance beyond container replacement. | Not set | ready |
-| [REQ-018](backlog/REQ-018.json) | Export experiment results | Export recorded results for reproducible offline analysis. | Not set | draft |
+| [REQ-018](backlog/REQ-018.json) | Export experiment results | Export recorded indexing outcomes and ordered retrieval results as JSON. | Not set | draft |
 | [REQ-019](backlog/REQ-019.json) | Report service availability | Show real provider health and distinguish unknown status. | Not set | draft |
 | [REQ-020](backlog/REQ-020.json) | Cancel running operations | Allow safe cancellation without misrepresenting external side effects. | Not set | draft |
 | [REQ-021](backlog/REQ-021.json) | Recover or report interrupted jobs | Mark interrupted jobs and let users restart from scratch. | Not set | ready |
