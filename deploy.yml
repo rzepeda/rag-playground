@@ -1,0 +1,21 @@
+version: 1
+name: rag-playground-prod
+image: ghcr.io/rzepeda/rag-playground:main
+container_name: srv-rag-playground-prod
+container_port: 8000
+public:
+  enabled: false # Enable only after Cloudflare Protect with Access + Caddy boundary verification.
+  subdomain: rag-playground
+healthcheck:
+  path: /health # Requires verified boundary; not publicly callable.
+database:
+  postgres: true
+  name: rag_playground_prod
+volumes:
+  - /server/data/rag-playground/prod:/data
+secrets:
+  required:
+    - DATABASE_URL
+    - PLAYGROUND_ORIGIN_KEY
+    - PLAYGROUND_PUBLIC_ORIGIN
+    - PLAYGROUND_WORKER_LOCK_KEY

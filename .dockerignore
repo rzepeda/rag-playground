@@ -1,0 +1,12 @@
+.git
+.github
+__pycache__
+.pytest_cache
+.env
+.env.*
+*.pyc
+tests
+documentation
+sql
+deploy*.yml
+requirements-test.txt
